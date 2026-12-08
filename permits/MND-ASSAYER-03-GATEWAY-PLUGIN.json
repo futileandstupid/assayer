@@ -1,0 +1,53 @@
+{
+  "mandate_id": "MND-ASSAYER-03-GATEWAY-PLUGIN",
+  "title": "Permit 3: REST v3 GitHub PR Review Adapter, CLI, Stdio MCP Server, and Antigravity Plugin",
+  "objective": "Implement dry-run-by-default HTTPS REST v3 GitHub PR review publisher with bot-identity token isolation, stream-injected CLI, workspace-jailed stdio MCP server, portable Antigravity plugin generator, and workspace sealer.",
+  "invariants": [
+    {
+      "invariant_id": "INV-007",
+      "statement": "publish_github_pr_review issues zero mutating HTTPS requests when apply is False, publishes structured REST v3 PR reviews iff apply is True, and resolves bot-identity credentials via allowed secret URI schemes.",
+      "verification_symbol": "test_github_pr_adapter_dry_run_vs_apply_and_https_rest"
+    },
+    {
+      "invariant_id": "INV-008",
+      "statement": "assayer CLI, workspace-jailed stdio MCP server, and install_assayer_plugin emit deterministic outputs with zero hardcoded host filesystem paths.",
+      "verification_symbol": "test_cli_mcp_and_portable_plugin_roundtrip"
+    }
+  ],
+  "write_scopes": [
+    {
+      "scope_id": "scope_gateway",
+      "owned_files": [
+        ".github/workflows/jbc-gate.yml",
+        "AGENTS.md",
+        "README.md",
+        "blueprint.json",
+        "dossier.json",
+        "src/assayer/__main__.py",
+        "src/assayer/gateway/__init__.py",
+        "src/assayer/gateway/cli.py",
+        "src/assayer/gateway/github_pr.py",
+        "src/assayer/gateway/mcp_server.py",
+        "src/assayer/gateway/plugin_bundle.py",
+        "src/assayer/gateway/sealer.py",
+        "tests/test_gateway_cli_mcp_and_pr.py"
+      ],
+      "contract_symbols": [
+        "publish_github_pr_review",
+        "build_assayer_mcp_server",
+        "install_assayer_plugin",
+        "run_assayer_cli",
+        "seal_assayer_workspace"
+      ],
+      "depends_on": []
+    }
+  ],
+  "required_dependencies": [],
+  "consultation_targets": [],
+  "out_of_scope": [
+    "Excludes mutating, patching, or committing fixes to reviewed repositories; remediation runs strictly under target-repo jezz PCE permits.",
+    "Excludes unverified stylistic commentary and blocks UNVERIFIED_HYPOTHESIS findings from triggering REQUEST_CHANGES.",
+    "Excludes persistent webhook daemons and browser UIs in v0.1."
+  ],
+  "open_ambiguities": []
+}

@@ -1,0 +1,12 @@
+{
+  "permit_id": "PRM-ASSAYER-03-GATEWAY-PLUGIN",
+  "mandate_id": "MND-ASSAYER-03-GATEWAY-PLUGIN",
+  "head_sha": "UNBORN_HEAD",
+  "red_attestation_digest": "sha256:fa80b0a6ad90e2ccdf80f8ea7c8208b11043cd1cb4a434db83354fa215caba2e",
+  "green_test_digest": "sha256:89f59c2c3528747131cf85c3836a95a4e573d49035789598a9fa11051085869a",
+  "artifact_digest": "sha256:a1341e78ba35d23c30e76ac5a539e53df1080ac8d7658444984e19d0e3be09f0",
+  "dossier_relpath": ".jezz/dossiers/PRM-ASSAYER-03-GATEWAY-PLUGIN.json",
+  "contract_obligations_checked": 6,
+  "sealed_at_iso": "2026-12-08T05:35:59Z",
+  "receipt_seal": "sha256:0d3306f0b87b05aa7f83f359fa88e813ccc889935b822c34084a3ac923f01d6e"
+}

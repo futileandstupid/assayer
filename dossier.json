@@ -1,0 +1,693 @@
+{
+  "mandate": {
+    "mandate_id": "MND-ASSAYER-FULL",
+    "title": "Assayer: Witness-Gated Adversarial Code Review and Envelope Falsification Agent",
+    "objective": "Deliver witness-gated 4-lens adversarial code review across domain, sandbox, lenses, and gateway compartments with detached snapshot immutability, secret-scrubbed polyglot probe pruning, cross-family model routing, whole-class DomainInvariant closure specs, CLI, stdio MCP server, portable Antigravity plugin, and dry-run HTTPS REST v3 GitHub PR review publication.",
+    "invariants": [
+      {
+        "invariant_id": "INV-001",
+        "statement": "clamp_probe_timeout_sec bounds [1, 120], compute_confidence_bps bounds [0, 10000], and resolve_review_decision_code enforces non-compensatory hard veto on CRITICAL or HIGH verified counterexamples.",
+        "verification_symbol": "test_z3_kernel_timeout_confidence_and_veto_bounds"
+      },
+      {
+        "invariant_id": "INV-002",
+        "statement": "AdversarialReviewReport discards FALSIFIED_FALSE_POSITIVE entries, quarantines UNVERIFIED_HYPOTHESIS items from blocking counts, and rejects blocking findings lacking a WholeClassClosureSpec.",
+        "verification_symbol": "test_property_false_positives_and_unverified_never_block"
+      },
+      {
+        "invariant_id": "INV-003",
+        "statement": "ReviewerSuiteConfig enforces epistemic model-family separation across antigravity, anthropic, google, and openai identifiers when require_distinct_author_family is enabled.",
+        "verification_symbol": "test_cross_family_routing_rejects_same_family_when_enforced"
+      },
+      {
+        "invariant_id": "INV-004",
+        "statement": "Materializing an ephemeral snapshot and executing failing or mutating counterexample probes leaves the source repository working tree, untracked files, and Git index SHA-256 digest byte-identical.",
+        "verification_symbol": "test_property_ephemeral_snapshot_preserves_target_digest"
+      },
+      {
+        "invariant_id": "INV-005",
+        "statement": "execute_counterexample_probe strips ambient credential environment variables, confines probe paths via ContainedPath, enforces output byte ceilings, and classifies timeouts and exit codes across Python, TypeScript, Rust, and Go.",
+        "verification_symbol": "test_probe_runner_scrubs_secrets_and_enforces_timeouts"
+      },
+      {
+        "invariant_id": "INV-006",
+        "statement": "run_adversarial_review fans out all four orthogonal lenses via asyncio.TaskGroup, executes each CounterexampleProbe, drops non-reproducing claims, and deduplicates overlapping findings by path, symbol, and attack class.",
+        "verification_symbol": "test_four_lens_fanout_prunes_hallucinated_findings"
+      },
+      {
+        "invariant_id": "INV-007",
+        "statement": "publish_github_pr_review issues zero mutating HTTPS requests when apply is False, publishes structured REST v3 PR reviews iff apply is True, and resolves bot-identity credentials via allowed secret URI schemes.",
+        "verification_symbol": "test_github_pr_adapter_dry_run_vs_apply_and_https_rest"
+      },
+      {
+        "invariant_id": "INV-008",
+        "statement": "assayer CLI, workspace-jailed stdio MCP server, and install_assayer_plugin emit deterministic outputs with zero hardcoded host filesystem paths.",
+        "verification_symbol": "test_cli_mcp_and_portable_plugin_roundtrip"
+      }
+    ],
+    "write_scopes": [
+      {
+        "scope_id": "scope_domain",
+        "owned_files": [
+          "pyproject.toml",
+          "src/assayer/__init__.py",
+          "src/assayer/domain/__init__.py",
+          "src/assayer/domain/routing.py",
+          "src/assayer/domain/schemas.py",
+          "src/assayer/domain/scoring.py",
+          "tests/__init__.py",
+          "tests/test_domain_ontology_and_z3.py"
+        ],
+        "contract_symbols": [
+          "clamp_probe_timeout_sec",
+          "compute_confidence_bps",
+          "resolve_review_decision_code",
+          "WholeClassClosureSpec",
+          "VerifiedReviewFinding",
+          "AdversarialReviewReport",
+          "ReviewerSuiteConfig"
+        ],
+        "depends_on": []
+      },
+      {
+        "scope_id": "scope_sandbox",
+        "owned_files": [
+          "src/assayer/sandbox/__init__.py",
+          "src/assayer/sandbox/probe_runner.py",
+          "src/assayer/sandbox/snapshot.py",
+          "tests/test_sandbox_immutability_and_probes.py"
+        ],
+        "contract_symbols": [
+          "materialize_ephemeral_snapshot",
+          "verify_target_immutability",
+          "execute_counterexample_probe"
+        ],
+        "depends_on": [
+          "scope_domain"
+        ]
+      },
+      {
+        "scope_id": "scope_lenses",
+        "owned_files": [
+          "src/assayer/lenses/__init__.py",
+          "src/assayer/lenses/orchestrator.py",
+          "src/assayer/lenses/prompts.py",
+          "src/assayer/lenses/specialists.py",
+          "tests/test_lenses_orchestrator.py"
+        ],
+        "contract_symbols": [
+          "build_lens_agent",
+          "run_adversarial_review"
+        ],
+        "depends_on": [
+          "scope_domain",
+          "scope_sandbox"
+        ]
+      },
+      {
+        "scope_id": "scope_gateway",
+        "owned_files": [
+          ".github/workflows/jbc-gate.yml",
+          "AGENTS.md",
+          "README.md",
+          "blueprint.json",
+          "dossier.json",
+          "src/assayer/__main__.py",
+          "src/assayer/gateway/__init__.py",
+          "src/assayer/gateway/cli.py",
+          "src/assayer/gateway/github_pr.py",
+          "src/assayer/gateway/mcp_server.py",
+          "src/assayer/gateway/plugin_bundle.py",
+          "src/assayer/gateway/sealer.py",
+          "tests/test_gateway_cli_mcp_and_pr.py"
+        ],
+        "contract_symbols": [
+          "publish_github_pr_review",
+          "build_assayer_mcp_server",
+          "install_assayer_plugin",
+          "run_assayer_cli",
+          "seal_assayer_workspace"
+        ],
+        "depends_on": [
+          "scope_domain",
+          "scope_sandbox",
+          "scope_lenses"
+        ]
+      }
+    ],
+    "required_dependencies": [
+      {
+        "package": "pydantic-ai",
+        "version_constraint": ">=2.71.0",
+        "scope": "runtime",
+        "import_root": "pydantic_ai",
+        "ecosystem": "python"
+      },
+      {
+        "package": "mcp",
+        "version_constraint": ">=2.3.0",
+        "scope": "runtime",
+        "import_root": "mcp",
+        "ecosystem": "python"
+      }
+    ],
+    "consultation_targets": [],
+    "out_of_scope": [
+      "Excludes mutating, patching, or committing fixes to reviewed repositories; remediation runs strictly under target-repo jezz PCE permits.",
+      "Excludes unverified stylistic commentary and blocks UNVERIFIED_HYPOTHESIS findings from triggering REQUEST_CHANGES.",
+      "Excludes persistent webhook daemons and browser UIs in v0.1."
+    ],
+    "open_ambiguities": []
+  },
+  "permit": {
+    "permit_id": "PERMIT-ASSAYER-01",
+    "active_triggers": [
+      "constrained_domain",
+      "external_boundary",
+      "universal",
+      "verification_suite"
+    ],
+    "bound_code_ids": [
+      "JBC-COG-001",
+      "JBC-COG-002",
+      "JBC-COG-003",
+      "JBC-COG-004",
+      "JBC-COG-005",
+      "JBC-COG-006",
+      "JBC-DBC-001",
+      "JBC-DBC-002",
+      "JBC-DBC-003",
+      "JBC-DBC-004",
+      "JBC-DBC-005",
+      "JBC-FLT-001",
+      "JBC-FLT-002",
+      "JBC-FLT-003",
+      "JBC-FLT-004",
+      "JBC-FLT-005",
+      "JBC-FLT-006",
+      "JBC-OBS-001",
+      "JBC-OBS-002",
+      "JBC-OBS-003",
+      "JBC-SEC-001",
+      "JBC-SEC-002",
+      "JBC-SEC-003",
+      "JBC-SEC-004",
+      "JBC-SEC-005",
+      "JBC-SEC-006",
+      "JBC-VRF-001",
+      "JBC-VRF-002",
+      "JBC-VRF-003",
+      "JBC-VRF-004",
+      "JBC-VRF-005",
+      "JBC-VRF-006"
+    ],
+    "variances": [],
+    "profile": "standard"
+  },
+  "behavior_graph": {
+    "name": "greenfield_contract_first",
+    "description": "Resolves under-specification via ELICIT, then enforces SPECIFY before SYNTHESIZE.",
+    "entry_id": "frame_initial",
+    "nodes": [
+      {
+        "id": "frame_initial",
+        "kind": "frame",
+        "label": "Detect underspecified domain invariants",
+        "rationale": ""
+      },
+      {
+        "id": "elicit_constraints",
+        "kind": "elicit",
+        "label": "Query user for domain boundary decisions",
+        "rationale": ""
+      },
+      {
+        "id": "reframe_resolved",
+        "kind": "frame",
+        "label": "Integrate resolved constraints into objective",
+        "rationale": ""
+      },
+      {
+        "id": "bind_design_codes",
+        "kind": "bind_codes",
+        "label": "Bind DbC and static typing building codes",
+        "rationale": ""
+      },
+      {
+        "id": "decompose_modules",
+        "kind": "decompose",
+        "label": "Partition module interfaces and write scopes",
+        "rationale": ""
+      },
+      {
+        "id": "checkpoint_repo",
+        "kind": "checkpoint",
+        "label": "Snapshot baseline repository state",
+        "rationale": ""
+      },
+      {
+        "id": "specify_contracts",
+        "kind": "specify",
+        "label": "Author Pydantic schemas and icontract invariants",
+        "rationale": ""
+      },
+      {
+        "id": "author_property_tests",
+        "kind": "instrument",
+        "label": "Author Hypothesis property test suite",
+        "rationale": ""
+      },
+      {
+        "id": "synthesize_module",
+        "kind": "synthesize",
+        "label": "Implement module against formal contracts",
+        "rationale": ""
+      },
+      {
+        "id": "verify_static_strict",
+        "kind": "verify_static",
+        "label": "Run strict mypy and ruff gates",
+        "rationale": ""
+      },
+      {
+        "id": "verify_properties",
+        "kind": "verify_dynamic",
+        "label": "Execute property and contract suite",
+        "rationale": ""
+      },
+      {
+        "id": "certify_module",
+        "kind": "certify",
+        "label": "Certify compliance and commit module",
+        "rationale": ""
+      }
+    ],
+    "edges": [
+      {
+        "source": "frame_initial",
+        "target": "elicit_constraints",
+        "condition": ""
+      },
+      {
+        "source": "elicit_constraints",
+        "target": "reframe_resolved",
+        "condition": ""
+      },
+      {
+        "source": "reframe_resolved",
+        "target": "bind_design_codes",
+        "condition": ""
+      },
+      {
+        "source": "bind_design_codes",
+        "target": "decompose_modules",
+        "condition": ""
+      },
+      {
+        "source": "decompose_modules",
+        "target": "checkpoint_repo",
+        "condition": ""
+      },
+      {
+        "source": "checkpoint_repo",
+        "target": "specify_contracts",
+        "condition": ""
+      },
+      {
+        "source": "specify_contracts",
+        "target": "author_property_tests",
+        "condition": ""
+      },
+      {
+        "source": "author_property_tests",
+        "target": "synthesize_module",
+        "condition": ""
+      },
+      {
+        "source": "synthesize_module",
+        "target": "verify_static_strict",
+        "condition": ""
+      },
+      {
+        "source": "verify_static_strict",
+        "target": "verify_properties",
+        "condition": ""
+      },
+      {
+        "source": "verify_properties",
+        "target": "certify_module",
+        "condition": ""
+      }
+    ]
+  },
+  "mutated_files": [
+    ".github/workflows/jbc-gate.yml",
+    "AGENTS.md",
+    "README.md",
+    "blueprint.json",
+    "dossier.json",
+    "pyproject.toml",
+    "src/assayer/__init__.py",
+    "src/assayer/__main__.py",
+    "src/assayer/domain/__init__.py",
+    "src/assayer/domain/routing.py",
+    "src/assayer/domain/schemas.py",
+    "src/assayer/domain/scoring.py",
+    "src/assayer/gateway/__init__.py",
+    "src/assayer/gateway/cli.py",
+    "src/assayer/gateway/github_pr.py",
+    "src/assayer/gateway/mcp_server.py",
+    "src/assayer/gateway/plugin_bundle.py",
+    "src/assayer/gateway/sealer.py",
+    "src/assayer/lenses/__init__.py",
+    "src/assayer/lenses/orchestrator.py",
+    "src/assayer/lenses/prompts.py",
+    "src/assayer/lenses/specialists.py",
+    "src/assayer/sandbox/__init__.py",
+    "src/assayer/sandbox/probe_runner.py",
+    "src/assayer/sandbox/snapshot.py",
+    "tests/__init__.py",
+    "tests/test_domain_ontology_and_z3.py",
+    "tests/test_gateway_cli_mcp_and_pr.py",
+    "tests/test_lenses_orchestrator.py",
+    "tests/test_sandbox_immutability_and_probes.py"
+  ],
+  "ratchet_scoped": false,
+  "require_smt_verification": true,
+  "target_blueprint": null,
+  "inspection_report": {
+    "permit_id": "PERMIT-ASSAYER-01",
+    "ruling": "approved",
+    "auto_detected_triggers": [
+      "constrained_domain",
+      "external_boundary",
+      "universal",
+      "verification_suite"
+    ],
+    "effective_code_ids": [
+      "JBC-COG-001",
+      "JBC-COG-002",
+      "JBC-COG-003",
+      "JBC-COG-004",
+      "JBC-COG-005",
+      "JBC-COG-006",
+      "JBC-DBC-001",
+      "JBC-DBC-002",
+      "JBC-DBC-003",
+      "JBC-DBC-004",
+      "JBC-DBC-005",
+      "JBC-FLT-001",
+      "JBC-FLT-002",
+      "JBC-FLT-003",
+      "JBC-FLT-004",
+      "JBC-FLT-005",
+      "JBC-FLT-006",
+      "JBC-OBS-001",
+      "JBC-OBS-002",
+      "JBC-OBS-003",
+      "JBC-SEC-001",
+      "JBC-SEC-002",
+      "JBC-SEC-003",
+      "JBC-SEC-004",
+      "JBC-SEC-005",
+      "JBC-SEC-006",
+      "JBC-VRF-001",
+      "JBC-VRF-002",
+      "JBC-VRF-003",
+      "JBC-VRF-004",
+      "JBC-VRF-005",
+      "JBC-VRF-006"
+    ],
+    "section_verdicts": [
+      {
+        "code_id": "JBC-COG-001",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-COG-002",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-COG-003",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via module_graph: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-COG-004",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-COG-005",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-COG-006",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via module_graph: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-DBC-001",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-DBC-002",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-DBC-003",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-DBC-004",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-DBC-005",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-FLT-001",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-FLT-002",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-FLT-003",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-FLT-004",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-FLT-005",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-FLT-006",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-OBS-001",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-OBS-002",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-OBS-003",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-SEC-001",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-SEC-002",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-SEC-003",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-SEC-004",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-SEC-005",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-SEC-006",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-VRF-001",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via ast_static: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-VRF-002",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via token_lexical: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-VRF-003",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via module_graph: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-VRF-004",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via token_lexical: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-VRF-005",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via gate_attestation: 0 violation(s), 0 waived."
+      },
+      {
+        "code_id": "JBC-VRF-006",
+        "passed": true,
+        "violation_count": 0,
+        "waived_count": 0,
+        "evidence_summary": "Inspected 30 unit(s) via gate_attestation: 0 violation(s), 0 waived."
+      }
+    ],
+    "findings": []
+  },
+  "certificate": {
+    "permit_id": "PERMIT-ASSAYER-01",
+    "ruling": "approved",
+    "cited_code_ids": [
+      "JBC-COG-001",
+      "JBC-COG-002",
+      "JBC-COG-003",
+      "JBC-COG-004",
+      "JBC-COG-005",
+      "JBC-COG-006",
+      "JBC-DBC-001",
+      "JBC-DBC-002",
+      "JBC-DBC-003",
+      "JBC-DBC-004",
+      "JBC-DBC-005",
+      "JBC-FLT-001",
+      "JBC-FLT-002",
+      "JBC-FLT-003",
+      "JBC-FLT-004",
+      "JBC-FLT-005",
+      "JBC-FLT-006",
+      "JBC-OBS-001",
+      "JBC-OBS-002",
+      "JBC-OBS-003",
+      "JBC-SEC-001",
+      "JBC-SEC-002",
+      "JBC-SEC-003",
+      "JBC-SEC-004",
+      "JBC-SEC-005",
+      "JBC-SEC-006",
+      "JBC-VRF-001",
+      "JBC-VRF-002",
+      "JBC-VRF-003",
+      "JBC-VRF-004",
+      "JBC-VRF-005",
+      "JBC-VRF-006"
+    ],
+    "exercised_variance_ids": [],
+    "artifact_digest": "2c0cb5c1041566aeba70d586975ac889502ca0db94e23d543a581c2f0e7a7a01",
+    "blueprint_netlist_digest": "sha256:5909d8544ddc4dc7e137352db537f5977d926d489c757d0da7ed21afad59c35d",
+    "smt_proof_digest": "sha256:84f03a6a510358373326602b7fec2a9bc40d1cbc06e1f28abd1db39d38d39826",
+    "proved_deductive_count": 4,
+    "inspector_seal": "sha256:6923366788bee3321f7329bda0cf87d02b7c879e93d75e5c8ec6dedab5fc3fe9"
+  }
+}

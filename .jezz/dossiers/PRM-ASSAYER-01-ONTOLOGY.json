@@ -1,0 +1,12 @@
+{
+  "permit_id": "PRM-ASSAYER-01-ONTOLOGY",
+  "mandate_id": "MND-ASSAYER-01-ONTOLOGY",
+  "head_sha": "UNBORN_HEAD",
+  "red_attestation_digest": "sha256:768723ef9cf1eeafbe842e47068d5e2112878ea24e1906454b995d2296f0fa9d",
+  "green_test_digest": "sha256:f8b049dd1edb88cee800f258b7695d99c4930f2007391aef35fc3c8903edf3a3",
+  "artifact_digest": "sha256:42a475e157b3c393fb45a6f2dc89154ab337a04d95428b7549d117e5c0a701a7",
+  "dossier_relpath": ".jezz/dossiers/PRM-ASSAYER-01-ONTOLOGY.json",
+  "contract_obligations_checked": 12,
+  "sealed_at_iso": "2026-12-08T05:04:21Z",
+  "receipt_seal": "sha256:f6d73d660b4f444c1583f949cec49d1f9ce38ef81de58af5d4e79533505dc342"
+}

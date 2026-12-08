@@ -1,0 +1,1861 @@
+{
+  "schema_version": "1.3",
+  "title": "assayer Blueprint",
+  "profile": "standard",
+  "rooms": [
+    {
+      "room_id": "assayer",
+      "label": "assayer",
+      "member_id": ".",
+      "language": "python",
+      "wall_rating": "package_lobby",
+      "module_count": 2,
+      "max_modules": 35,
+      "public_symbol_count": 1,
+      "breaker_count": 1,
+      "topological_rank": 0,
+      "redline_status": "existing"
+    },
+    {
+      "room_id": "assayer/domain",
+      "label": "domain",
+      "member_id": ".",
+      "language": "python",
+      "wall_rating": "compartment_wall",
+      "module_count": 4,
+      "max_modules": 35,
+      "public_symbol_count": 26,
+      "breaker_count": 16,
+      "topological_rank": 4,
+      "redline_status": "existing"
+    },
+    {
+      "room_id": "assayer/gateway",
+      "label": "gateway",
+      "member_id": ".",
+      "language": "python",
+      "wall_rating": "compartment_wall",
+      "module_count": 6,
+      "max_modules": 35,
+      "public_symbol_count": 12,
+      "breaker_count": 12,
+      "topological_rank": 1,
+      "redline_status": "existing"
+    },
+    {
+      "room_id": "assayer/lenses",
+      "label": "lenses",
+      "member_id": ".",
+      "language": "python",
+      "wall_rating": "compartment_wall",
+      "module_count": 4,
+      "max_modules": 35,
+      "public_symbol_count": 6,
+      "breaker_count": 6,
+      "topological_rank": 2,
+      "redline_status": "existing"
+    },
+    {
+      "room_id": "assayer/sandbox",
+      "label": "sandbox",
+      "member_id": ".",
+      "language": "python",
+      "wall_rating": "compartment_wall",
+      "module_count": 3,
+      "max_modules": 35,
+      "public_symbol_count": 10,
+      "breaker_count": 8,
+      "topological_rank": 3,
+      "redline_status": "existing"
+    },
+    {
+      "room_id": "ledger_starter",
+      "label": "ledger_starter",
+      "member_id": ".",
+      "language": "python",
+      "wall_rating": "package_lobby",
+      "module_count": 1,
+      "max_modules": 35,
+      "public_symbol_count": 0,
+      "breaker_count": 0,
+      "topological_rank": 0,
+      "redline_status": "existing"
+    },
+    {
+      "room_id": "ledger_starter/domain",
+      "label": "domain",
+      "member_id": ".",
+      "language": "python",
+      "wall_rating": "compartment_wall",
+      "module_count": 2,
+      "max_modules": 35,
+      "public_symbol_count": 4,
+      "breaker_count": 4,
+      "topological_rank": 2,
+      "redline_status": "existing"
+    },
+    {
+      "room_id": "ledger_starter/gateway",
+      "label": "gateway",
+      "member_id": ".",
+      "language": "python",
+      "wall_rating": "compartment_wall",
+      "module_count": 2,
+      "max_modules": 35,
+      "public_symbol_count": 1,
+      "breaker_count": 1,
+      "topological_rank": 1,
+      "redline_status": "existing"
+    }
+  ],
+  "walls": [
+    {
+      "wall_id": "wall:assayer:envelope",
+      "room_id": "assayer",
+      "adjacent_room_id": "",
+      "rating": "package_lobby",
+      "thickness_px": 1
+    },
+    {
+      "wall_id": "wall:assayer/domain:envelope",
+      "room_id": "assayer/domain",
+      "adjacent_room_id": "",
+      "rating": "compartment_wall",
+      "thickness_px": 2
+    },
+    {
+      "wall_id": "wall:assayer/gateway:envelope",
+      "room_id": "assayer/gateway",
+      "adjacent_room_id": "",
+      "rating": "compartment_wall",
+      "thickness_px": 2
+    },
+    {
+      "wall_id": "wall:assayer/lenses:envelope",
+      "room_id": "assayer/lenses",
+      "adjacent_room_id": "",
+      "rating": "compartment_wall",
+      "thickness_px": 2
+    },
+    {
+      "wall_id": "wall:assayer/sandbox:envelope",
+      "room_id": "assayer/sandbox",
+      "adjacent_room_id": "",
+      "rating": "compartment_wall",
+      "thickness_px": 2
+    },
+    {
+      "wall_id": "wall:ledger_starter:envelope",
+      "room_id": "ledger_starter",
+      "adjacent_room_id": "",
+      "rating": "package_lobby",
+      "thickness_px": 1
+    },
+    {
+      "wall_id": "wall:ledger_starter/domain:envelope",
+      "room_id": "ledger_starter/domain",
+      "adjacent_room_id": "",
+      "rating": "compartment_wall",
+      "thickness_px": 2
+    },
+    {
+      "wall_id": "wall:ledger_starter/gateway:envelope",
+      "room_id": "ledger_starter/gateway",
+      "adjacent_room_id": "",
+      "rating": "compartment_wall",
+      "thickness_px": 2
+    },
+    {
+      "wall_id": "wall:assayer|assayer/domain",
+      "room_id": "assayer",
+      "adjacent_room_id": "assayer/domain",
+      "rating": "compartment_wall",
+      "thickness_px": 2
+    },
+    {
+      "wall_id": "wall:assayer|assayer/gateway",
+      "room_id": "assayer",
+      "adjacent_room_id": "assayer/gateway",
+      "rating": "compartment_wall",
+      "thickness_px": 2
+    },
+    {
+      "wall_id": "wall:assayer/domain|assayer/gateway",
+      "room_id": "assayer/domain",
+      "adjacent_room_id": "assayer/gateway",
+      "rating": "compartment_wall",
+      "thickness_px": 2
+    },
+    {
+      "wall_id": "wall:assayer/gateway|assayer/lenses",
+      "room_id": "assayer/gateway",
+      "adjacent_room_id": "assayer/lenses",
+      "rating": "compartment_wall",
+      "thickness_px": 2
+    },
+    {
+      "wall_id": "wall:assayer/gateway|assayer/sandbox",
+      "room_id": "assayer/gateway",
+      "adjacent_room_id": "assayer/sandbox",
+      "rating": "compartment_wall",
+      "thickness_px": 2
+    },
+    {
+      "wall_id": "wall:assayer/domain|assayer/lenses",
+      "room_id": "assayer/domain",
+      "adjacent_room_id": "assayer/lenses",
+      "rating": "compartment_wall",
+      "thickness_px": 2
+    },
+    {
+      "wall_id": "wall:assayer/lenses|assayer/sandbox",
+      "room_id": "assayer/lenses",
+      "adjacent_room_id": "assayer/sandbox",
+      "rating": "compartment_wall",
+      "thickness_px": 2
+    },
+    {
+      "wall_id": "wall:assayer/domain|assayer/sandbox",
+      "room_id": "assayer/domain",
+      "adjacent_room_id": "assayer/sandbox",
+      "rating": "compartment_wall",
+      "thickness_px": 2
+    },
+    {
+      "wall_id": "wall:ledger_starter|ledger_starter/domain",
+      "room_id": "ledger_starter",
+      "adjacent_room_id": "ledger_starter/domain",
+      "rating": "compartment_wall",
+      "thickness_px": 2
+    },
+    {
+      "wall_id": "wall:ledger_starter|ledger_starter/gateway",
+      "room_id": "ledger_starter",
+      "adjacent_room_id": "ledger_starter/gateway",
+      "rating": "compartment_wall",
+      "thickness_px": 2
+    },
+    {
+      "wall_id": "wall:ledger_starter/domain|ledger_starter/gateway",
+      "room_id": "ledger_starter/domain",
+      "adjacent_room_id": "ledger_starter/gateway",
+      "rating": "compartment_wall",
+      "thickness_px": 2
+    }
+  ],
+  "port_pins": [
+    {
+      "pin_id": "assayer::in:ALL_REVIEW_LENSES",
+      "room_id": "assayer",
+      "symbol_name": "ALL_REVIEW_LENSES",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:AdversarialReviewReport",
+      "room_id": "assayer",
+      "symbol_name": "AdversarialReviewReport",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:CounterexampleProbe",
+      "room_id": "assayer",
+      "symbol_name": "CounterexampleProbe",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:DomainInvariantSpec",
+      "room_id": "assayer",
+      "symbol_name": "DomainInvariantSpec",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:FindingSeverity",
+      "room_id": "assayer",
+      "symbol_name": "FindingSeverity",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:ModelFamily",
+      "room_id": "assayer",
+      "symbol_name": "ModelFamily",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:ProbeExpectation",
+      "room_id": "assayer",
+      "symbol_name": "ProbeExpectation",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:ProbeLanguage",
+      "room_id": "assayer",
+      "symbol_name": "ProbeLanguage",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:ReviewDecision",
+      "room_id": "assayer",
+      "symbol_name": "ReviewDecision",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:ReviewLensKind",
+      "room_id": "assayer",
+      "symbol_name": "ReviewLensKind",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:ReviewerSuiteConfig",
+      "room_id": "assayer",
+      "symbol_name": "ReviewerSuiteConfig",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:VerifiedReviewFinding",
+      "room_id": "assayer",
+      "symbol_name": "VerifiedReviewFinding",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:WholeClassClosureSpec",
+      "room_id": "assayer",
+      "symbol_name": "WholeClassClosureSpec",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:WitnessExecutionReceipt",
+      "room_id": "assayer",
+      "symbol_name": "WitnessExecutionReceipt",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:WitnessVerdict",
+      "room_id": "assayer",
+      "symbol_name": "WitnessVerdict",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:clamp_probe_timeout_sec",
+      "room_id": "assayer",
+      "symbol_name": "clamp_probe_timeout_sec",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:classify_model_family",
+      "room_id": "assayer",
+      "symbol_name": "classify_model_family",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:compute_confidence_bps",
+      "room_id": "assayer",
+      "symbol_name": "compute_confidence_bps",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:resolve_review_decision_code",
+      "room_id": "assayer",
+      "symbol_name": "resolve_review_decision_code",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:ALLOWED_SECRET_URI_SCHEMES",
+      "room_id": "assayer/domain",
+      "symbol_name": "ALLOWED_SECRET_URI_SCHEMES",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:ALL_REVIEW_LENSES",
+      "room_id": "assayer/domain",
+      "symbol_name": "ALL_REVIEW_LENSES",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:AdversarialReviewReport",
+      "room_id": "assayer/domain",
+      "symbol_name": "AdversarialReviewReport",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:BoundedText",
+      "room_id": "assayer/domain",
+      "symbol_name": "BoundedText",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:BudgetExceededError",
+      "room_id": "assayer/domain",
+      "symbol_name": "BudgetExceededError",
+      "direction": "inbound_port",
+      "has_circuit_breaker": false,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:CALL_CONFIG",
+      "room_id": "assayer/domain",
+      "symbol_name": "CALL_CONFIG",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:ClampedTimeoutSec",
+      "room_id": "assayer/domain",
+      "symbol_name": "ClampedTimeoutSec",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:ConfidenceBps",
+      "room_id": "assayer/domain",
+      "symbol_name": "ConfidenceBps",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:ContainedPath",
+      "room_id": "assayer/domain",
+      "symbol_name": "ContainedPath",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:CounterexampleProbe",
+      "room_id": "assayer/domain",
+      "symbol_name": "CounterexampleProbe",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:DECISION_CODE_APPROVE",
+      "room_id": "assayer/domain",
+      "symbol_name": "DECISION_CODE_APPROVE",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:DECISION_CODE_COMMENT",
+      "room_id": "assayer/domain",
+      "symbol_name": "DECISION_CODE_COMMENT",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:DECISION_CODE_REQUEST_CHANGES",
+      "room_id": "assayer/domain",
+      "symbol_name": "DECISION_CODE_REQUEST_CHANGES",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:DecisionCodeInt",
+      "room_id": "assayer/domain",
+      "symbol_name": "DecisionCodeInt",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:DomainInvariantSpec",
+      "room_id": "assayer/domain",
+      "symbol_name": "DomainInvariantSpec",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:DurationMsInt",
+      "room_id": "assayer/domain",
+      "symbol_name": "DurationMsInt",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:ExitCodeInt",
+      "room_id": "assayer/domain",
+      "symbol_name": "ExitCodeInt",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:FindingSeverity",
+      "room_id": "assayer/domain",
+      "symbol_name": "FindingSeverity",
+      "direction": "inbound_port",
+      "has_circuit_breaker": false,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:IdentifierStr",
+      "room_id": "assayer/domain",
+      "symbol_name": "IdentifierStr",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:InstanceGuard",
+      "room_id": "assayer/domain",
+      "symbol_name": "InstanceGuard",
+      "direction": "inbound_port",
+      "has_circuit_breaker": false,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:InvariantIdStr",
+      "room_id": "assayer/domain",
+      "symbol_name": "InvariantIdStr",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:LineNumber",
+      "room_id": "assayer/domain",
+      "symbol_name": "LineNumber",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:LoopBudget",
+      "room_id": "assayer/domain",
+      "symbol_name": "LoopBudget",
+      "direction": "inbound_port",
+      "has_circuit_breaker": false,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:MAX_CONFIDENCE_BPS",
+      "room_id": "assayer/domain",
+      "symbol_name": "MAX_CONFIDENCE_BPS",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:MAX_PROBE_TIMEOUT_SEC",
+      "room_id": "assayer/domain",
+      "symbol_name": "MAX_PROBE_TIMEOUT_SEC",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:MIN_CONFIDENCE_BPS",
+      "room_id": "assayer/domain",
+      "symbol_name": "MIN_CONFIDENCE_BPS",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:MIN_PROBE_TIMEOUT_SEC",
+      "room_id": "assayer/domain",
+      "symbol_name": "MIN_PROBE_TIMEOUT_SEC",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:MaxReadBytesInt",
+      "room_id": "assayer/domain",
+      "symbol_name": "MaxReadBytesInt",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:MaxStepsInt",
+      "room_id": "assayer/domain",
+      "symbol_name": "MaxStepsInt",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:ModelFamily",
+      "room_id": "assayer/domain",
+      "symbol_name": "ModelFamily",
+      "direction": "inbound_port",
+      "has_circuit_breaker": false,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:NonEmptyText",
+      "room_id": "assayer/domain",
+      "symbol_name": "NonEmptyText",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:OutputByteLimit",
+      "room_id": "assayer/domain",
+      "symbol_name": "OutputByteLimit",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:ProbeCount",
+      "room_id": "assayer/domain",
+      "symbol_name": "ProbeCount",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:ProbeExpectation",
+      "room_id": "assayer/domain",
+      "symbol_name": "ProbeExpectation",
+      "direction": "inbound_port",
+      "has_circuit_breaker": false,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:ProbeLanguage",
+      "room_id": "assayer/domain",
+      "symbol_name": "ProbeLanguage",
+      "direction": "inbound_port",
+      "has_circuit_breaker": false,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:RawTimeoutSec",
+      "room_id": "assayer/domain",
+      "symbol_name": "RawTimeoutSec",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:ReviewDecision",
+      "room_id": "assayer/domain",
+      "symbol_name": "ReviewDecision",
+      "direction": "inbound_port",
+      "has_circuit_breaker": false,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:ReviewLensKind",
+      "room_id": "assayer/domain",
+      "symbol_name": "ReviewLensKind",
+      "direction": "inbound_port",
+      "has_circuit_breaker": false,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:ReviewerSuiteConfig",
+      "room_id": "assayer/domain",
+      "symbol_name": "ReviewerSuiteConfig",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:STRICT_FROZEN_CONFIG",
+      "room_id": "assayer/domain",
+      "symbol_name": "STRICT_FROZEN_CONFIG",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:SafeRelPathStr",
+      "room_id": "assayer/domain",
+      "symbol_name": "SafeRelPathStr",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:SecretUriRef",
+      "room_id": "assayer/domain",
+      "symbol_name": "SecretUriRef",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:Sha256DigestStr",
+      "room_id": "assayer/domain",
+      "symbol_name": "Sha256DigestStr",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:ShortText",
+      "room_id": "assayer/domain",
+      "symbol_name": "ShortText",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:SourceCodeText",
+      "room_id": "assayer/domain",
+      "symbol_name": "SourceCodeText",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:VerifiedReviewFinding",
+      "room_id": "assayer/domain",
+      "symbol_name": "VerifiedReviewFinding",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:WIRE_FROZENSET_VALIDATOR",
+      "room_id": "assayer/domain",
+      "symbol_name": "WIRE_FROZENSET_VALIDATOR",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:WIRE_TUPLE_VALIDATOR",
+      "room_id": "assayer/domain",
+      "symbol_name": "WIRE_TUPLE_VALIDATOR",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:WholeClassClosureSpec",
+      "room_id": "assayer/domain",
+      "symbol_name": "WholeClassClosureSpec",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:WitnessExecutionReceipt",
+      "room_id": "assayer/domain",
+      "symbol_name": "WitnessExecutionReceipt",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:WitnessVerdict",
+      "room_id": "assayer/domain",
+      "symbol_name": "WitnessVerdict",
+      "direction": "inbound_port",
+      "has_circuit_breaker": false,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:clamp_probe_timeout_sec",
+      "room_id": "assayer/domain",
+      "symbol_name": "clamp_probe_timeout_sec",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:classify_model_family",
+      "room_id": "assayer/domain",
+      "symbol_name": "classify_model_family",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:compute_confidence_bps",
+      "room_id": "assayer/domain",
+      "symbol_name": "compute_confidence_bps",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:compute_sha256_hex",
+      "room_id": "assayer/domain",
+      "symbol_name": "compute_sha256_hex",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:jezz_callable",
+      "room_id": "assayer/domain",
+      "symbol_name": "jezz_callable",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:parse_secret_uri",
+      "room_id": "assayer/domain",
+      "symbol_name": "parse_secret_uri",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:read_bounded_text",
+      "room_id": "assayer/domain",
+      "symbol_name": "read_bounded_text",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:resolve_review_decision_code",
+      "room_id": "assayer/domain",
+      "symbol_name": "resolve_review_decision_code",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::in:ASSAYER_REPOSITORY_URL",
+      "room_id": "assayer/gateway",
+      "symbol_name": "ASSAYER_REPOSITORY_URL",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::in:GitHubPrReviewReceipt",
+      "room_id": "assayer/gateway",
+      "symbol_name": "GitHubPrReviewReceipt",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::in:GitHubPrReviewRequest",
+      "room_id": "assayer/gateway",
+      "symbol_name": "GitHubPrReviewRequest",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::in:PLUGIN_NAME",
+      "room_id": "assayer/gateway",
+      "symbol_name": "PLUGIN_NAME",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::in:PluginInstallReceipt",
+      "room_id": "assayer/gateway",
+      "symbol_name": "PluginInstallReceipt",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::in:RoutingValidationResult",
+      "room_id": "assayer/gateway",
+      "symbol_name": "RoutingValidationResult",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::in:SERVER_NAME",
+      "room_id": "assayer/gateway",
+      "symbol_name": "SERVER_NAME",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::in:SERVER_VERSION",
+      "room_id": "assayer/gateway",
+      "symbol_name": "SERVER_VERSION",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::in:VaultSecretResolverFn",
+      "room_id": "assayer/gateway",
+      "symbol_name": "VaultSecretResolverFn",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::in:WorkspaceSealReceipt",
+      "room_id": "assayer/gateway",
+      "symbol_name": "WorkspaceSealReceipt",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::in:build_assayer_mcp_server",
+      "room_id": "assayer/gateway",
+      "symbol_name": "build_assayer_mcp_server",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::in:install_assayer_plugin",
+      "room_id": "assayer/gateway",
+      "symbol_name": "install_assayer_plugin",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::in:publish_github_pr_review",
+      "room_id": "assayer/gateway",
+      "symbol_name": "publish_github_pr_review",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::in:resolve_secret_uri_value",
+      "room_id": "assayer/gateway",
+      "symbol_name": "resolve_secret_uri_value",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::in:run_assayer_cli",
+      "room_id": "assayer/gateway",
+      "symbol_name": "run_assayer_cli",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::in:run_assayer_stdio_mcp",
+      "room_id": "assayer/gateway",
+      "symbol_name": "run_assayer_stdio_mcp",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::in:seal_assayer_workspace",
+      "room_id": "assayer/gateway",
+      "symbol_name": "seal_assayer_workspace",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:LensCandidateFinding",
+      "room_id": "assayer/lenses",
+      "symbol_name": "LensCandidateFinding",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:LensModelResolver",
+      "room_id": "assayer/lenses",
+      "symbol_name": "LensModelResolver",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:LensReviewOutput",
+      "room_id": "assayer/lenses",
+      "symbol_name": "LensReviewOutput",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:build_lens_agent",
+      "room_id": "assayer/lenses",
+      "symbol_name": "build_lens_agent",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:build_lens_system_prompt",
+      "room_id": "assayer/lenses",
+      "symbol_name": "build_lens_system_prompt",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:collect_snapshot_review_context",
+      "room_id": "assayer/lenses",
+      "symbol_name": "collect_snapshot_review_context",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:run_adversarial_review",
+      "room_id": "assayer/lenses",
+      "symbol_name": "run_adversarial_review",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/sandbox::in:EphemeralSnapshot",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "EphemeralSnapshot",
+      "direction": "inbound_port",
+      "has_circuit_breaker": false,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/sandbox::in:ProbeExecutorFn",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "ProbeExecutorFn",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/sandbox::in:RawProbeOutcome",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "RawProbeOutcome",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/sandbox::in:TargetImmutabilityError",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "TargetImmutabilityError",
+      "direction": "inbound_port",
+      "has_circuit_breaker": false,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/sandbox::in:TargetTreeDigest",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "TargetTreeDigest",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/sandbox::in:build_polyglot_probe_argv",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "build_polyglot_probe_argv",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/sandbox::in:compute_target_tree_digest",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "compute_target_tree_digest",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/sandbox::in:execute_counterexample_probe",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "execute_counterexample_probe",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/sandbox::in:materialize_ephemeral_snapshot",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "materialize_ephemeral_snapshot",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/sandbox::in:scrub_probe_environment",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "scrub_probe_environment",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/sandbox::in:verify_target_immutability",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "verify_target_immutability",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "ledger_starter::in:SettlementQuote",
+      "room_id": "ledger_starter",
+      "symbol_name": "SettlementQuote",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "ledger_starter::in:SettlementRequest",
+      "room_id": "ledger_starter",
+      "symbol_name": "SettlementRequest",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "ledger_starter::in:build_settlement_quote",
+      "room_id": "ledger_starter",
+      "symbol_name": "build_settlement_quote",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "ledger_starter::in:net_after_fee",
+      "room_id": "ledger_starter",
+      "symbol_name": "net_after_fee",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "ledger_starter::in:parse_and_quote_json",
+      "room_id": "ledger_starter",
+      "symbol_name": "parse_and_quote_json",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "ledger_starter/domain::in:CALL_CONFIG",
+      "room_id": "ledger_starter/domain",
+      "symbol_name": "CALL_CONFIG",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "ledger_starter/domain::in:SettlementQuote",
+      "room_id": "ledger_starter/domain",
+      "symbol_name": "SettlementQuote",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "ledger_starter/domain::in:SettlementRequest",
+      "room_id": "ledger_starter/domain",
+      "symbol_name": "SettlementRequest",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "ledger_starter/domain::in:build_settlement_quote",
+      "room_id": "ledger_starter/domain",
+      "symbol_name": "build_settlement_quote",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "ledger_starter/domain::in:net_after_fee",
+      "room_id": "ledger_starter/domain",
+      "symbol_name": "net_after_fee",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "ledger_starter/gateway::in:parse_and_quote_json",
+      "room_id": "ledger_starter/gateway",
+      "symbol_name": "parse_and_quote_json",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::out:assayer/domain",
+      "room_id": "assayer",
+      "symbol_name": "out->assayer/domain",
+      "direction": "outbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::out:assayer/gateway",
+      "room_id": "assayer",
+      "symbol_name": "out->assayer/gateway",
+      "direction": "outbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::out:assayer/domain",
+      "room_id": "assayer/gateway",
+      "symbol_name": "out->assayer/domain",
+      "direction": "outbound_port",
+      "has_circuit_breaker": false,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::out:assayer/lenses",
+      "room_id": "assayer/gateway",
+      "symbol_name": "out->assayer/lenses",
+      "direction": "outbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/gateway::out:assayer/sandbox",
+      "room_id": "assayer/gateway",
+      "symbol_name": "out->assayer/sandbox",
+      "direction": "outbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::out:assayer/domain",
+      "room_id": "assayer/lenses",
+      "symbol_name": "out->assayer/domain",
+      "direction": "outbound_port",
+      "has_circuit_breaker": false,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::out:assayer/sandbox",
+      "room_id": "assayer/lenses",
+      "symbol_name": "out->assayer/sandbox",
+      "direction": "outbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/sandbox::out:assayer/domain",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "out->assayer/domain",
+      "direction": "outbound_port",
+      "has_circuit_breaker": false,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "ledger_starter::out:ledger_starter/domain",
+      "room_id": "ledger_starter",
+      "symbol_name": "out->ledger_starter/domain",
+      "direction": "outbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "ledger_starter::out:ledger_starter/gateway",
+      "room_id": "ledger_starter",
+      "symbol_name": "out->ledger_starter/gateway",
+      "direction": "outbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "ledger_starter/gateway::out:ledger_starter/domain",
+      "room_id": "ledger_starter/gateway",
+      "symbol_name": "out->ledger_starter/domain",
+      "direction": "outbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    }
+  ],
+  "circuit_breakers": [
+    {
+      "breaker_id": "assayer::cb:main",
+      "room_id": "assayer",
+      "symbol_name": "main",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/domain::cb:AdversarialReviewReport",
+      "room_id": "assayer/domain",
+      "symbol_name": "AdversarialReviewReport",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "assayer/domain::cb:ContainedPath",
+      "room_id": "assayer/domain",
+      "symbol_name": "ContainedPath",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "assayer/domain::cb:CounterexampleProbe",
+      "room_id": "assayer/domain",
+      "symbol_name": "CounterexampleProbe",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "assayer/domain::cb:DomainInvariantSpec",
+      "room_id": "assayer/domain",
+      "symbol_name": "DomainInvariantSpec",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "assayer/domain::cb:ReviewerSuiteConfig",
+      "room_id": "assayer/domain",
+      "symbol_name": "ReviewerSuiteConfig",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "assayer/domain::cb:SecretUriRef",
+      "room_id": "assayer/domain",
+      "symbol_name": "SecretUriRef",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "assayer/domain::cb:VerifiedReviewFinding",
+      "room_id": "assayer/domain",
+      "symbol_name": "VerifiedReviewFinding",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "assayer/domain::cb:WholeClassClosureSpec",
+      "room_id": "assayer/domain",
+      "symbol_name": "WholeClassClosureSpec",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "assayer/domain::cb:WitnessExecutionReceipt",
+      "room_id": "assayer/domain",
+      "symbol_name": "WitnessExecutionReceipt",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "assayer/domain::cb:clamp_probe_timeout_sec",
+      "room_id": "assayer/domain",
+      "symbol_name": "clamp_probe_timeout_sec",
+      "guard_kind": "ensure"
+    },
+    {
+      "breaker_id": "assayer/domain::cb:classify_model_family",
+      "room_id": "assayer/domain",
+      "symbol_name": "classify_model_family",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/domain::cb:compute_confidence_bps",
+      "room_id": "assayer/domain",
+      "symbol_name": "compute_confidence_bps",
+      "guard_kind": "ensure"
+    },
+    {
+      "breaker_id": "assayer/domain::cb:compute_sha256_hex",
+      "room_id": "assayer/domain",
+      "symbol_name": "compute_sha256_hex",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/domain::cb:parse_secret_uri",
+      "room_id": "assayer/domain",
+      "symbol_name": "parse_secret_uri",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/domain::cb:read_bounded_text",
+      "room_id": "assayer/domain",
+      "symbol_name": "read_bounded_text",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/domain::cb:resolve_review_decision_code",
+      "room_id": "assayer/domain",
+      "symbol_name": "resolve_review_decision_code",
+      "guard_kind": "ensure"
+    },
+    {
+      "breaker_id": "assayer/gateway::cb:GitHubPrReviewReceipt",
+      "room_id": "assayer/gateway",
+      "symbol_name": "GitHubPrReviewReceipt",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "assayer/gateway::cb:GitHubPrReviewRequest",
+      "room_id": "assayer/gateway",
+      "symbol_name": "GitHubPrReviewRequest",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "assayer/gateway::cb:PluginInstallReceipt",
+      "room_id": "assayer/gateway",
+      "symbol_name": "PluginInstallReceipt",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "assayer/gateway::cb:RoutingValidationResult",
+      "room_id": "assayer/gateway",
+      "symbol_name": "RoutingValidationResult",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "assayer/gateway::cb:WorkspaceSealReceipt",
+      "room_id": "assayer/gateway",
+      "symbol_name": "WorkspaceSealReceipt",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "assayer/gateway::cb:build_assayer_mcp_server",
+      "room_id": "assayer/gateway",
+      "symbol_name": "build_assayer_mcp_server",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/gateway::cb:install_assayer_plugin",
+      "room_id": "assayer/gateway",
+      "symbol_name": "install_assayer_plugin",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/gateway::cb:publish_github_pr_review",
+      "room_id": "assayer/gateway",
+      "symbol_name": "publish_github_pr_review",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/gateway::cb:resolve_secret_uri_value",
+      "room_id": "assayer/gateway",
+      "symbol_name": "resolve_secret_uri_value",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/gateway::cb:run_assayer_cli",
+      "room_id": "assayer/gateway",
+      "symbol_name": "run_assayer_cli",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/gateway::cb:run_assayer_stdio_mcp",
+      "room_id": "assayer/gateway",
+      "symbol_name": "run_assayer_stdio_mcp",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/gateway::cb:seal_assayer_workspace",
+      "room_id": "assayer/gateway",
+      "symbol_name": "seal_assayer_workspace",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/lenses::cb:LensCandidateFinding",
+      "room_id": "assayer/lenses",
+      "symbol_name": "LensCandidateFinding",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "assayer/lenses::cb:LensReviewOutput",
+      "room_id": "assayer/lenses",
+      "symbol_name": "LensReviewOutput",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "assayer/lenses::cb:build_lens_agent",
+      "room_id": "assayer/lenses",
+      "symbol_name": "build_lens_agent",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/lenses::cb:build_lens_system_prompt",
+      "room_id": "assayer/lenses",
+      "symbol_name": "build_lens_system_prompt",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/lenses::cb:collect_snapshot_review_context",
+      "room_id": "assayer/lenses",
+      "symbol_name": "collect_snapshot_review_context",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/lenses::cb:run_adversarial_review",
+      "room_id": "assayer/lenses",
+      "symbol_name": "run_adversarial_review",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/sandbox::cb:RawProbeOutcome",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "RawProbeOutcome",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "assayer/sandbox::cb:TargetTreeDigest",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "TargetTreeDigest",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "assayer/sandbox::cb:build_polyglot_probe_argv",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "build_polyglot_probe_argv",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/sandbox::cb:compute_target_tree_digest",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "compute_target_tree_digest",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/sandbox::cb:execute_counterexample_probe",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "execute_counterexample_probe",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/sandbox::cb:materialize_ephemeral_snapshot",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "materialize_ephemeral_snapshot",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/sandbox::cb:scrub_probe_environment",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "scrub_probe_environment",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/sandbox::cb:verify_target_immutability",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "verify_target_immutability",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "ledger_starter/domain::cb:SettlementQuote",
+      "room_id": "ledger_starter/domain",
+      "symbol_name": "SettlementQuote",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "ledger_starter/domain::cb:SettlementRequest",
+      "room_id": "ledger_starter/domain",
+      "symbol_name": "SettlementRequest",
+      "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "ledger_starter/domain::cb:build_settlement_quote",
+      "room_id": "ledger_starter/domain",
+      "symbol_name": "build_settlement_quote",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "ledger_starter/domain::cb:net_after_fee",
+      "room_id": "ledger_starter/domain",
+      "symbol_name": "net_after_fee",
+      "guard_kind": "ensure"
+    },
+    {
+      "breaker_id": "ledger_starter/gateway::cb:parse_and_quote_json",
+      "room_id": "ledger_starter/gateway",
+      "symbol_name": "parse_and_quote_json",
+      "guard_kind": "validate_call"
+    }
+  ],
+  "buses": [
+    {
+      "bus_id": "assayer->assayer/domain",
+      "source_room": "assayer",
+      "target_room": "assayer/domain",
+      "port_symbols": [],
+      "call_count": 0,
+      "has_breaker_guard": true,
+      "redline_status": "existing"
+    },
+    {
+      "bus_id": "assayer->assayer/gateway",
+      "source_room": "assayer",
+      "target_room": "assayer/gateway",
+      "port_symbols": [
+        "run_assayer_cli"
+      ],
+      "call_count": 1,
+      "has_breaker_guard": true,
+      "redline_status": "existing"
+    },
+    {
+      "bus_id": "assayer/gateway->assayer/domain",
+      "source_room": "assayer/gateway",
+      "target_room": "assayer/domain",
+      "port_symbols": [
+        "CounterexampleProbe",
+        "ProbeExpectation",
+        "ProbeLanguage",
+        "ReviewerSuiteConfig",
+        "classify_model_family",
+        "compute_sha256_hex",
+        "parse_secret_uri",
+        "read_bounded_text"
+      ],
+      "call_count": 12,
+      "has_breaker_guard": false,
+      "redline_status": "existing"
+    },
+    {
+      "bus_id": "assayer/gateway->assayer/lenses",
+      "source_room": "assayer/gateway",
+      "target_room": "assayer/lenses",
+      "port_symbols": [
+        "run_adversarial_review"
+      ],
+      "call_count": 1,
+      "has_breaker_guard": true,
+      "redline_status": "existing"
+    },
+    {
+      "bus_id": "assayer/gateway->assayer/sandbox",
+      "source_room": "assayer/gateway",
+      "target_room": "assayer/sandbox",
+      "port_symbols": [
+        "compute_target_tree_digest",
+        "execute_counterexample_probe",
+        "materialize_ephemeral_snapshot",
+        "scrub_probe_environment",
+        "verify_target_immutability"
+      ],
+      "call_count": 7,
+      "has_breaker_guard": true,
+      "redline_status": "existing"
+    },
+    {
+      "bus_id": "assayer/lenses->assayer/domain",
+      "source_room": "assayer/lenses",
+      "target_room": "assayer/domain",
+      "port_symbols": [
+        "LoopBudget",
+        "ReviewerSuiteConfig",
+        "VerifiedReviewFinding",
+        "WitnessExecutionReceipt",
+        "clamp_probe_timeout_sec",
+        "compute_sha256_hex",
+        "read_bounded_text"
+      ],
+      "call_count": 7,
+      "has_breaker_guard": false,
+      "redline_status": "existing"
+    },
+    {
+      "bus_id": "assayer/lenses->assayer/sandbox",
+      "source_room": "assayer/lenses",
+      "target_room": "assayer/sandbox",
+      "port_symbols": [
+        "execute_counterexample_probe",
+        "materialize_ephemeral_snapshot",
+        "verify_target_immutability"
+      ],
+      "call_count": 4,
+      "has_breaker_guard": true,
+      "redline_status": "existing"
+    },
+    {
+      "bus_id": "assayer/sandbox->assayer/domain",
+      "source_room": "assayer/sandbox",
+      "target_room": "assayer/domain",
+      "port_symbols": [
+        "InstanceGuard",
+        "LoopBudget",
+        "WitnessExecutionReceipt",
+        "clamp_probe_timeout_sec",
+        "compute_sha256_hex"
+      ],
+      "call_count": 9,
+      "has_breaker_guard": false,
+      "redline_status": "existing"
+    },
+    {
+      "bus_id": "ledger_starter->ledger_starter/domain",
+      "source_room": "ledger_starter",
+      "target_room": "ledger_starter/domain",
+      "port_symbols": [],
+      "call_count": 0,
+      "has_breaker_guard": true,
+      "redline_status": "existing"
+    },
+    {
+      "bus_id": "ledger_starter->ledger_starter/gateway",
+      "source_room": "ledger_starter",
+      "target_room": "ledger_starter/gateway",
+      "port_symbols": [],
+      "call_count": 0,
+      "has_breaker_guard": true,
+      "redline_status": "existing"
+    },
+    {
+      "bus_id": "ledger_starter/gateway->ledger_starter/domain",
+      "source_room": "ledger_starter/gateway",
+      "target_room": "ledger_starter/domain",
+      "port_symbols": [
+        "build_settlement_quote"
+      ],
+      "call_count": 1,
+      "has_breaker_guard": true,
+      "redline_status": "existing"
+    }
+  ],
+  "external_risers": [
+    {
+      "riser_id": "assayer=>riser:external_package:pydantic",
+      "room_id": "assayer",
+      "kind": "external_package",
+      "target_name": "pydantic",
+      "redline_status": "existing"
+    },
+    {
+      "riser_id": "assayer/domain=>riser:external_package:icontract",
+      "room_id": "assayer/domain",
+      "kind": "external_package",
+      "target_name": "icontract",
+      "redline_status": "existing"
+    },
+    {
+      "riser_id": "assayer/domain=>riser:external_package:pydantic",
+      "room_id": "assayer/domain",
+      "kind": "external_package",
+      "target_name": "pydantic",
+      "redline_status": "existing"
+    },
+    {
+      "riser_id": "assayer/gateway=>riser:external_package:mcp",
+      "room_id": "assayer/gateway",
+      "kind": "external_package",
+      "target_name": "mcp",
+      "redline_status": "existing"
+    },
+    {
+      "riser_id": "assayer/gateway=>riser:external_package:pydantic",
+      "room_id": "assayer/gateway",
+      "kind": "external_package",
+      "target_name": "pydantic",
+      "redline_status": "existing"
+    },
+    {
+      "riser_id": "assayer/gateway=>riser:network_io:httpx",
+      "room_id": "assayer/gateway",
+      "kind": "network_io",
+      "target_name": "httpx",
+      "redline_status": "existing"
+    },
+    {
+      "riser_id": "assayer/gateway=>riser:subprocess_io:subprocess",
+      "room_id": "assayer/gateway",
+      "kind": "subprocess_io",
+      "target_name": "subprocess",
+      "redline_status": "existing"
+    },
+    {
+      "riser_id": "assayer/lenses=>riser:external_package:pydantic",
+      "room_id": "assayer/lenses",
+      "kind": "external_package",
+      "target_name": "pydantic",
+      "redline_status": "existing"
+    },
+    {
+      "riser_id": "assayer/lenses=>riser:external_package:pydantic_ai",
+      "room_id": "assayer/lenses",
+      "kind": "external_package",
+      "target_name": "pydantic_ai",
+      "redline_status": "existing"
+    },
+    {
+      "riser_id": "assayer/sandbox=>riser:external_package:pydantic",
+      "room_id": "assayer/sandbox",
+      "kind": "external_package",
+      "target_name": "pydantic",
+      "redline_status": "existing"
+    },
+    {
+      "riser_id": "assayer/sandbox=>riser:subprocess_io:subprocess",
+      "room_id": "assayer/sandbox",
+      "kind": "subprocess_io",
+      "target_name": "subprocess",
+      "redline_status": "existing"
+    },
+    {
+      "riser_id": "ledger_starter/domain=>riser:external_package:icontract",
+      "room_id": "ledger_starter/domain",
+      "kind": "external_package",
+      "target_name": "icontract",
+      "redline_status": "existing"
+    },
+    {
+      "riser_id": "ledger_starter/domain=>riser:external_package:pydantic",
+      "room_id": "ledger_starter/domain",
+      "kind": "external_package",
+      "target_name": "pydantic",
+      "redline_status": "existing"
+    },
+    {
+      "riser_id": "ledger_starter/gateway=>riser:external_package:pydantic",
+      "room_id": "ledger_starter/gateway",
+      "kind": "external_package",
+      "target_name": "pydantic",
+      "redline_status": "existing"
+    }
+  ],
+  "invariant_pins": [],
+  "redlines": [],
+  "netlist_digest": "sha256:5909d8544ddc4dc7e137352db537f5977d926d489c757d0da7ed21afad59c35d"
+}

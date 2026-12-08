@@ -1,0 +1,12 @@
+{
+  "permit_id": "PRM-ASSAYER-02-SANDBOX-LENSES",
+  "mandate_id": "MND-ASSAYER-02-SANDBOX-LENSES",
+  "head_sha": "UNBORN_HEAD",
+  "red_attestation_digest": "sha256:603acfa9359ade84a3874f3f784245f79fb418c302ba0fed00344888de82b7ce",
+  "green_test_digest": "sha256:716152eb8ec9fc9e83eb3bf6858525754c438dd47aa4ef98abaea2da8f5e8fb9",
+  "artifact_digest": "sha256:ee9fa7ab196ddbb978c07fa6694f67a5ce3c49bf33b796b3d278d6068a5e28af",
+  "dossier_relpath": ".jezz/dossiers/PRM-ASSAYER-02-SANDBOX-LENSES.json",
+  "contract_obligations_checked": 1,
+  "sealed_at_iso": "2026-12-08T05:02:49Z",
+  "receipt_seal": "sha256:dbfe3e7cbbd613e797d74979f06785496cfd3fe89068ea3804d9083e8ea6cc21"
+}

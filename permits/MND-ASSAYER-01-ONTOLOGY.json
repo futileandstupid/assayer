@@ -1,0 +1,70 @@
+{
+  "mandate_id": "MND-ASSAYER-01-ONTOLOGY",
+  "title": "Permit 1: Pure Adversarial Review Ontology, Whole-Class Closure Schemas, and Z3 Verdict Kernel",
+  "objective": "Implement closed Pydantic models for orthogonal review lenses, witness receipts, whole-class closure criteria, cross-family model routing, and Z3-proved timeout/confidence/veto functions.",
+  "invariants": [
+    {
+      "invariant_id": "INV-001",
+      "statement": "clamp_probe_timeout_sec bounds [1, 120], compute_confidence_bps bounds [0, 10000], and resolve_review_decision_code enforces non-compensatory hard veto on CRITICAL or HIGH verified counterexamples.",
+      "verification_symbol": "test_z3_kernel_timeout_confidence_and_veto_bounds"
+    },
+    {
+      "invariant_id": "INV-002",
+      "statement": "AdversarialReviewReport discards FALSIFIED_FALSE_POSITIVE entries, quarantines UNVERIFIED_HYPOTHESIS items from blocking counts, and rejects blocking findings lacking a WholeClassClosureSpec.",
+      "verification_symbol": "test_property_false_positives_and_unverified_never_block"
+    },
+    {
+      "invariant_id": "INV-003",
+      "statement": "ReviewerSuiteConfig enforces epistemic model-family separation across antigravity, anthropic, google, and openai identifiers when require_distinct_author_family is enabled.",
+      "verification_symbol": "test_cross_family_routing_rejects_same_family_when_enforced"
+    }
+  ],
+  "write_scopes": [
+    {
+      "scope_id": "scope_domain",
+      "owned_files": [
+        "pyproject.toml",
+        "src/assayer/__init__.py",
+        "src/assayer/domain/__init__.py",
+        "src/assayer/domain/routing.py",
+        "src/assayer/domain/schemas.py",
+        "src/assayer/domain/scoring.py",
+        "tests/__init__.py",
+        "tests/test_domain_ontology_and_z3.py"
+      ],
+      "contract_symbols": [
+        "clamp_probe_timeout_sec",
+        "compute_confidence_bps",
+        "resolve_review_decision_code",
+        "WholeClassClosureSpec",
+        "VerifiedReviewFinding",
+        "AdversarialReviewReport",
+        "ReviewerSuiteConfig"
+      ],
+      "depends_on": []
+    }
+  ],
+  "required_dependencies": [
+    {
+      "package": "pydantic-ai",
+      "version_constraint": ">=2.71.0",
+      "scope": "runtime",
+      "import_root": "pydantic_ai",
+      "ecosystem": "python"
+    },
+    {
+      "package": "mcp",
+      "version_constraint": ">=2.3.0",
+      "scope": "runtime",
+      "import_root": "mcp",
+      "ecosystem": "python"
+    }
+  ],
+  "consultation_targets": [],
+  "out_of_scope": [
+    "Excludes mutating, patching, or committing fixes to reviewed repositories; remediation runs strictly under target-repo jezz PCE permits.",
+    "Excludes unverified stylistic commentary and blocks UNVERIFIED_HYPOTHESIS findings from triggering REQUEST_CHANGES.",
+    "Excludes persistent webhook daemons and browser UIs in v0.1."
+  ],
+  "open_ambiguities": []
+}

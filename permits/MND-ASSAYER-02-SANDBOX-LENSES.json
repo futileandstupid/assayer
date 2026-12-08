@@ -1,0 +1,64 @@
+{
+  "mandate_id": "MND-ASSAYER-02-SANDBOX-LENSES",
+  "title": "Permit 2: Ephemeral Immutability-Verified Probe Sandbox and 4-Lens Adversarial Orchestrator",
+  "objective": "Implement detached TemporaryDirectory snapshot isolation, secret-scrubbed polyglot counterexample probe execution, and parallel 4-lens Pydantic-AI review orchestration with automatic false-positive pruning.",
+  "invariants": [
+    {
+      "invariant_id": "INV-004",
+      "statement": "Materializing an ephemeral snapshot and executing failing or mutating counterexample probes leaves the source repository working tree, untracked files, and Git index SHA-256 digest byte-identical.",
+      "verification_symbol": "test_property_ephemeral_snapshot_preserves_target_digest"
+    },
+    {
+      "invariant_id": "INV-005",
+      "statement": "execute_counterexample_probe strips ambient credential environment variables, confines probe paths via ContainedPath, enforces output byte ceilings, and classifies timeouts and exit codes across Python, TypeScript, Rust, and Go.",
+      "verification_symbol": "test_probe_runner_scrubs_secrets_and_enforces_timeouts"
+    },
+    {
+      "invariant_id": "INV-006",
+      "statement": "run_adversarial_review fans out all four orthogonal lenses via asyncio.TaskGroup, executes each CounterexampleProbe, drops non-reproducing claims, and deduplicates overlapping findings by path, symbol, and attack class.",
+      "verification_symbol": "test_four_lens_fanout_prunes_hallucinated_findings"
+    }
+  ],
+  "write_scopes": [
+    {
+      "scope_id": "scope_sandbox",
+      "owned_files": [
+        "src/assayer/sandbox/__init__.py",
+        "src/assayer/sandbox/probe_runner.py",
+        "src/assayer/sandbox/snapshot.py",
+        "tests/test_sandbox_immutability_and_probes.py"
+      ],
+      "contract_symbols": [
+        "materialize_ephemeral_snapshot",
+        "verify_target_immutability",
+        "execute_counterexample_probe"
+      ],
+      "depends_on": []
+    },
+    {
+      "scope_id": "scope_lenses",
+      "owned_files": [
+        "src/assayer/lenses/__init__.py",
+        "src/assayer/lenses/orchestrator.py",
+        "src/assayer/lenses/prompts.py",
+        "src/assayer/lenses/specialists.py",
+        "tests/test_lenses_orchestrator.py"
+      ],
+      "contract_symbols": [
+        "build_lens_agent",
+        "run_adversarial_review"
+      ],
+      "depends_on": [
+        "scope_sandbox"
+      ]
+    }
+  ],
+  "required_dependencies": [],
+  "consultation_targets": [],
+  "out_of_scope": [
+    "Excludes mutating, patching, or committing fixes to reviewed repositories; remediation runs strictly under target-repo jezz PCE permits.",
+    "Excludes unverified stylistic commentary and blocks UNVERIFIED_HYPOTHESIS findings from triggering REQUEST_CHANGES.",
+    "Excludes persistent webhook daemons and browser UIs in v0.1."
+  ],
+  "open_ambiguities": []
+}
