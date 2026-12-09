@@ -12,6 +12,7 @@ from pydantic import SecretStr, ValidationError
 
 from assayer.domain import (
     AdversarialReviewReport,
+    ContainedPath,
     DomainInvariantSpec,
     FindingSeverity,
     ProbeLanguage,
@@ -22,6 +23,7 @@ from assayer.domain import (
     WholeClassClosureSpec,
     WitnessExecutionReceipt,
     WitnessVerdict,
+    read_bounded_text,
 )
 from assayer.gateway import (
     GitHubPrReviewRequest,
@@ -259,3 +261,27 @@ def test_cli_mcp_and_portable_plugin_roundtrip(tmp_path: Path) -> None:
     )
     assert pr_payload["applied"] is False
     assert pr_payload["event"] == "REQUEST_CHANGES"
+
+
+def test_blueprint_excludes_residual_starter_rooms() -> None:
+    """INV-009: Workspace excludes src/ledger_starter and blueprint.json has 5 assayer rooms."""
+    repo_root = Path(__file__).resolve().parents[1]
+    starter_dir = ContainedPath.from_parts(repo_root, "src/ledger_starter")
+    blueprint_file = ContainedPath.from_parts(repo_root, "blueprint.json")
+    raw_blueprint: dict[str, object] = json.loads(read_bounded_text(blueprint_file))
+    raw_rooms = raw_blueprint["rooms"]
+    assert isinstance(raw_rooms, list)
+    room_ids: set[str] = set()
+    for entry in raw_rooms:
+        assert isinstance(entry, dict)
+        room_id = entry["room_id"]
+        assert isinstance(room_id, str)
+        room_ids.add(room_id)
+    assert not starter_dir.resolved_path.exists()
+    assert room_ids == {
+        "assayer",
+        "assayer/domain",
+        "assayer/gateway",
+        "assayer/lenses",
+        "assayer/sandbox",
+    }
