@@ -1,0 +1,12 @@
+{
+  "permit_id": "PRM-ASSAYER-04-PRUNE-STARTER",
+  "mandate_id": "MND-ASSAYER-04-PRUNE-STARTER",
+  "head_sha": "b353d9dc3a5e3f03b6f010efdec94b7c40e4966d",
+  "red_attestation_digest": "sha256:ddcb0fb41b452cec745ec98ebd94a58fff6da36eca09cae799ba094dae06a55f",
+  "green_test_digest": "sha256:166141b5d3222dbb97a4ef419177ec6611f3ee4c7d74258cb4c9b6ccd254e3f9",
+  "artifact_digest": "sha256:650b722e91abee840277839ad5a1b073c4dead8e8e73dc2036fc8f1484198f0c",
+  "dossier_relpath": ".jezz/dossiers/PRM-ASSAYER-04-PRUNE-STARTER.json",
+  "contract_obligations_checked": 0,
+  "sealed_at_iso": "2026-12-09T04:14:03Z",
+  "receipt_seal": "sha256:0f51a1a7a1a4b83772ad0550000671ad5b18eb7d882767f05480d1e36c858621"
+}

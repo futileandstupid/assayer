@@ -40,7 +40,7 @@ strict_markers = true
 [tool.mypy]
 python_version = "3.14"
 mypy_path = ["src"]
-packages = ["assayer", "ledger_starter", "tests"]
+packages = ["assayer", "tests"]
 strict = true
 plugins = ["pydantic.mypy"]
 
