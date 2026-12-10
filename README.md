@@ -41,8 +41,8 @@ uv run assayer seal --root .
 uv run ruff check .
 uv run mypy .
 uv run pytest
-uvx --from git+https://github.com/futileandstupid/jezz@v0.8.5 jezz inspect .
-uvx --from git+https://github.com/futileandstupid/jezz@v0.8.5 jezz prove . --require-deductive
-uvx --from git+https://github.com/futileandstupid/jezz@v0.8.5 jezz blueprint . --verify-target blueprint.json
-uvx --from git+https://github.com/futileandstupid/jezz@v0.8.5 jezz audit dossier.json
+uvx --from git+https://github.com/futileandstupid/jezz@v0.9.0 jezz inspect .
+uvx --from git+https://github.com/futileandstupid/jezz@v0.9.0 jezz prove . --require-deductive
+uvx --from git+https://github.com/futileandstupid/jezz@v0.9.0 jezz blueprint . --verify-target blueprint.json
+uvx --from git+https://github.com/futileandstupid/jezz@v0.9.0 jezz audit dossier.json
 ```
