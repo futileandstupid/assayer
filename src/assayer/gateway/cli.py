@@ -24,7 +24,11 @@ from assayer.gateway.github_pr import GitHubPrReviewRequest, publish_github_pr_r
 from assayer.gateway.mcp_server import run_assayer_stdio_mcp
 from assayer.gateway.plugin_bundle import install_assayer_plugin
 from assayer.gateway.sealer import seal_assayer_workspace
-from assayer.lenses import run_adversarial_review
+from assayer.lenses import (
+    DEFAULT_AUTHOR_MODEL,
+    DEFAULT_REVIEWER_MODEL,
+    run_adversarial_review,
+)
 from assayer.sandbox import compute_target_tree_digest
 
 type CliArgvSeq = Annotated[Sequence[IdentifierStr], Field(max_length=64)]
@@ -42,12 +46,12 @@ def _configure_review_parser(review_p: argparse.ArgumentParser) -> None:
     review_p.add_argument("--label", default="workspace", help="Logical target label.")
     review_p.add_argument(
         "--author-model",
-        default="google:gemini-3.8-flash",
+        default=DEFAULT_AUTHOR_MODEL,
         help="Author model identifier for cross-family separation.",
     )
     review_p.add_argument(
         "--reviewer-model",
-        default="anthropic:claude-sonnet-4-6",
+        default=DEFAULT_REVIEWER_MODEL,
         help="Default reviewer model identifier.",
     )
     review_p.add_argument(

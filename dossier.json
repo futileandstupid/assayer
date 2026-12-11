@@ -95,13 +95,17 @@
         "scope_id": "scope_lenses",
         "owned_files": [
           "src/assayer/lenses/__init__.py",
+          "src/assayer/lenses/agy_model.py",
           "src/assayer/lenses/orchestrator.py",
           "src/assayer/lenses/prompts.py",
+          "src/assayer/lenses/providers.py",
           "src/assayer/lenses/specialists.py",
           "tests/test_lenses_orchestrator.py"
         ],
         "contract_symbols": [
+          "build_antigravity_model",
           "build_lens_agent",
+          "resolve_runtime_lens_model",
           "run_adversarial_review"
         ],
         "depends_on": [
@@ -365,8 +369,10 @@
     "src/assayer/gateway/plugin_bundle.py",
     "src/assayer/gateway/sealer.py",
     "src/assayer/lenses/__init__.py",
+    "src/assayer/lenses/agy_model.py",
     "src/assayer/lenses/orchestrator.py",
     "src/assayer/lenses/prompts.py",
+    "src/assayer/lenses/providers.py",
     "src/assayer/lenses/specialists.py",
     "src/assayer/sandbox/__init__.py",
     "src/assayer/sandbox/probe_runner.py",
@@ -429,224 +435,224 @@
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-COG-002",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-COG-003",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via module_graph: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via module_graph: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-COG-004",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-COG-005",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-COG-006",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via module_graph: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via module_graph: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-DBC-001",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-DBC-002",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-DBC-003",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-DBC-004",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-DBC-005",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-FLT-001",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-FLT-002",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-FLT-003",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-FLT-004",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-FLT-005",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-FLT-006",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-OBS-001",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-OBS-002",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-OBS-003",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-SEC-001",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-SEC-002",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-SEC-003",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-SEC-004",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-SEC-005",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-SEC-006",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-VRF-001",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via ast_static: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via ast_static: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-VRF-002",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via token_lexical: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via token_lexical: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-VRF-003",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via module_graph: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via module_graph: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-VRF-004",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via token_lexical: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via token_lexical: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-VRF-005",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via gate_attestation: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via gate_attestation: 0 violation(s), 0 waived."
       },
       {
         "code_id": "JBC-VRF-006",
         "passed": true,
         "violation_count": 0,
         "waived_count": 0,
-        "evidence_summary": "Inspected 24 unit(s) via gate_attestation: 0 violation(s), 0 waived."
+        "evidence_summary": "Inspected 26 unit(s) via gate_attestation: 0 violation(s), 0 waived."
       }
     ],
     "findings": []
@@ -689,10 +695,10 @@
       "JBC-VRF-006"
     ],
     "exercised_variance_ids": [],
-    "artifact_digest": "9e71b173749f3b41bf268bebd6e99dca86f6196c777a59f305f51fddd47e041d",
-    "blueprint_netlist_digest": "sha256:bc49fe6f2f2ab83ea1ea43d28786efc745dd2c6f39cbf4959a435cbfe75967d7",
-    "smt_proof_digest": "sha256:92ef74353b9f2a2b6fb7d03e071c2d5e98da11cd30dab0c7b6794d4f29378b47",
+    "artifact_digest": "35f2d3bd03c3a21f25d3e943399b174c64dc7f66a82ede6d2c2c41e0cfa7f323",
+    "blueprint_netlist_digest": "sha256:613a5fc8d299f0814b9838ed47a0a5e80fca43f4405d5be54316ac2ab75dc4ef",
+    "smt_proof_digest": "sha256:f17df395032b70fc47209650cfb6ce9eb869e7d053f0bc1bffcf1dd79de50d20",
     "proved_deductive_count": 3,
-    "inspector_seal": "sha256:c2f1fdbe41e03bd53b96ca192d6b0ac898d8d483d427c6845c5f84328f6b9ce6"
+    "inspector_seal": "sha256:63093c4f37a563ab2050218b31a1474db6fa84f350717729c1522e51b93a686b"
   }
 }

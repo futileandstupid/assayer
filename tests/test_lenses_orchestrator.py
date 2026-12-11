@@ -1,28 +1,47 @@
 """Parallel 4-lens fan-out, witness pruning, and deduplication suite for Permit 2."""
 
 import asyncio
+import json
+import os
 from pathlib import Path
 
+import pytest
+from pydantic import SecretStr
+from pydantic_ai.exceptions import UserError
+from pydantic_ai.models import Model
 from pydantic_ai.models.test import TestModel
 
 from assayer.domain import (
     ALL_REVIEW_LENSES,
+    ClampedTimeoutSec,
     CounterexampleProbe,
     DomainInvariantSpec,
     FindingSeverity,
+    IdentifierStr,
+    ModelFamily,
     ProbeExpectation,
     ProbeLanguage,
     ReviewDecision,
     ReviewerSuiteConfig,
     ReviewLensKind,
+    SecretUriRef,
+    SourceCodeText,
     WholeClassClosureSpec,
     WitnessVerdict,
 )
 from assayer.lenses import (
+    DEFAULT_AUTHOR_MODEL,
+    DEFAULT_REVIEWER_MODEL,
+    AgyTurnResult,
     LensCandidateFinding,
     LensReviewOutput,
+    LensRuntimeContext,
+    build_antigravity_model,
     build_lens_agent,
     build_lens_system_prompt,
+    discover_provider_secret_uri,
+    parse_antigravity_model_id,
+    resolve_runtime_lens_model,
     run_adversarial_review,
 )
 
@@ -224,3 +243,94 @@ def test_build_lens_agent_and_prompts_cover_all_orthogonal_lenses() -> None:
     run_res = asyncio.run(agent.run("Inspect empty fixture repository."))
     assert run_res.output.lens == ReviewLensKind.GATE_AND_ALLOWLIST_REDTEAM
     assert run_res.output.candidates == ()
+
+
+def test_antigravity_cli_model_and_proton_pass_config_resolution(tmp_path: Path) -> None:
+    """Verify zero-credential antigravity:* agy adapter and pass:// jezz config.toml resolution."""
+    assert DEFAULT_AUTHOR_MODEL == "google:gemini-3.8-flash"
+    assert DEFAULT_REVIEWER_MODEL == "antigravity:claude-sonnet-5-5-medium"
+    assert (
+        parse_antigravity_model_id("antigravity:claude-sonnet-5-5-medium")
+        == "claude-sonnet-5-5-medium"
+    )
+    for bad_model in ("antigravity:--flag-inject", "antigravity:bad space"):
+        with pytest.raises(UserError):
+            parse_antigravity_model_id(bad_model)
+
+    expected_out = LensReviewOutput(
+        lens=ReviewLensKind.SEMANTIC_AND_SOLVER_DIVERGENCE,
+        candidates=(),
+    )
+    recorded_calls: list[tuple[str, int]] = []
+    response_json = json.dumps(expected_out.model_dump(mode="json"))
+
+    async def _fake_runner(
+        agy_model: IdentifierStr,
+        prompt: SourceCodeText,
+        timeout_sec: ClampedTimeoutSec = 120,
+    ) -> AgyTurnResult:
+        assert "FINAL_OUTPUT_TOOL" in prompt
+        recorded_calls.append((agy_model, timeout_sec))
+        return AgyTurnResult(
+            conversation_id="conv-test-01",
+            response_text=response_json,
+            input_tokens=320,
+            output_tokens=64,
+            cache_read_tokens=128,
+        )
+
+    agy_ctx = LensRuntimeContext(agy_runner=_fake_runner, timeout_sec=45)
+    resolved_agy = resolve_runtime_lens_model(
+        ReviewLensKind.SEMANTIC_AND_SOLVER_DIVERGENCE,
+        "antigravity:claude-sonnet-5-5-medium",
+        context=agy_ctx,
+    )
+    assert isinstance(resolved_agy, Model)
+    assert resolved_agy.system == "antigravity"
+    agy_agent = build_lens_agent(ReviewLensKind.SEMANTIC_AND_SOLVER_DIVERGENCE, resolved_agy)
+    agy_res = asyncio.run(agy_agent.run("Audit arithmetic contracts."))
+    assert agy_res.output.lens == ReviewLensKind.SEMANTIC_AND_SOLVER_DIVERGENCE
+    assert recorded_calls == [("claude-sonnet-5-5-medium", 45)]
+
+    fake_ant = build_antigravity_model(
+        "antigravity:gpt-oss-120b-medium",
+        runner=_fake_runner,
+        timeout_sec=30,
+    )
+    assert fake_ant.model_name == "gpt-oss-120b-medium"
+
+    user_cfg = tmp_path / "jezz_user_config.toml"
+    user_cfg.write_text(
+        "[secrets]\ntimeout_sec = 15.0\n\n[secrets.providers]\n"
+        'google = "pass://AI-Keys/Gemini Developer API/API Key"\n',
+        encoding="utf-8",
+    )
+    discovered_uri = discover_provider_secret_uri(
+        ModelFamily.GOOGLE,
+        workspace_root=tmp_path,
+        user_config_path=user_cfg,
+        env_lookup={},
+    )
+    assert discovered_uri == "pass://AI-Keys/Gemini Developer API/API Key"
+
+    fetched_uris: list[str] = []
+
+    def _fake_vault_fetcher(ref: SecretUriRef) -> SecretStr:
+        fetched_uris.append(ref.uri)
+        return SecretStr("in_memory_gemini_secret_value")
+
+    prior_gemini_env = os.environ.get("GEMINI_API_KEY")
+    google_ctx = LensRuntimeContext(
+        workspace_root=tmp_path,
+        user_config_path=user_cfg,
+        env_lookup={},
+        vault_fetcher=_fake_vault_fetcher,
+    )
+    resolved_google = resolve_runtime_lens_model(
+        ReviewLensKind.CLAIM_AND_ORACLE_INTEGRITY,
+        "google:gemini-3.8-flash",
+        context=google_ctx,
+    )
+    assert isinstance(resolved_google, Model)
+    assert fetched_uris == ["pass://AI-Keys/Gemini Developer API/API Key"]
+    assert os.environ.get("GEMINI_API_KEY") == prior_gemini_env

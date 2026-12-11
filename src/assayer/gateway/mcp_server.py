@@ -26,7 +26,11 @@ from assayer.domain import (
     WitnessExecutionReceipt,
     classify_model_family,
 )
-from assayer.lenses import run_adversarial_review
+from assayer.lenses import (
+    DEFAULT_AUTHOR_MODEL,
+    DEFAULT_REVIEWER_MODEL,
+    run_adversarial_review,
+)
 from assayer.sandbox import (
     TargetTreeDigest,
     compute_target_tree_digest,
@@ -92,8 +96,8 @@ def _register_digest_tool(server: MCPServer[object], anchor_root: Path) -> None:
 
 def _register_routing_tool(server: MCPServer[object]) -> None:
     def _validate_routing(
-        author_model: IdentifierStr = "google:gemini-3.8-flash",
-        default_reviewer_model: IdentifierStr = "anthropic:claude-sonnet-4-6",
+        author_model: IdentifierStr = DEFAULT_AUTHOR_MODEL,
+        default_reviewer_model: IdentifierStr = DEFAULT_REVIEWER_MODEL,
         require_distinct_author_family: bool = True,
     ) -> RoutingValidationResult:
         try:
@@ -164,8 +168,8 @@ def _register_review_tool(server: MCPServer[object], anchor_root: Path) -> None:
     async def _review_workspace(
         subpath: IdentifierStr = ".",
         target_label: IdentifierStr = "workspace",
-        author_model: IdentifierStr = "google:gemini-3.8-flash",
-        default_reviewer_model: IdentifierStr = "anthropic:claude-sonnet-4-6",
+        author_model: IdentifierStr = DEFAULT_AUTHOR_MODEL,
+        default_reviewer_model: IdentifierStr = DEFAULT_REVIEWER_MODEL,
         require_distinct_author_family: bool = True,
     ) -> AdversarialReviewReport:
         jailed_dir = _resolve_jailed_dir(anchor_root, subpath)

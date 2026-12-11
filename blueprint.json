@@ -48,10 +48,10 @@
       "member_id": ".",
       "language": "python",
       "wall_rating": "compartment_wall",
-      "module_count": 4,
+      "module_count": 6,
       "max_modules": 35,
-      "public_symbol_count": 6,
-      "breaker_count": 6,
+      "public_symbol_count": 13,
+      "breaker_count": 12,
       "topological_rank": 2,
       "redline_status": "existing"
     },
@@ -352,7 +352,7 @@
       "room_id": "assayer/domain",
       "symbol_name": "BudgetExceededError",
       "direction": "inbound_port",
-      "has_circuit_breaker": false,
+      "has_circuit_breaker": true,
       "redline_status": "existing"
     },
     {
@@ -456,7 +456,7 @@
       "room_id": "assayer/domain",
       "symbol_name": "FindingSeverity",
       "direction": "inbound_port",
-      "has_circuit_breaker": false,
+      "has_circuit_breaker": true,
       "redline_status": "existing"
     },
     {
@@ -472,7 +472,7 @@
       "room_id": "assayer/domain",
       "symbol_name": "InstanceGuard",
       "direction": "inbound_port",
-      "has_circuit_breaker": false,
+      "has_circuit_breaker": true,
       "redline_status": "existing"
     },
     {
@@ -496,7 +496,7 @@
       "room_id": "assayer/domain",
       "symbol_name": "LoopBudget",
       "direction": "inbound_port",
-      "has_circuit_breaker": false,
+      "has_circuit_breaker": true,
       "redline_status": "existing"
     },
     {
@@ -552,7 +552,7 @@
       "room_id": "assayer/domain",
       "symbol_name": "ModelFamily",
       "direction": "inbound_port",
-      "has_circuit_breaker": false,
+      "has_circuit_breaker": true,
       "redline_status": "existing"
     },
     {
@@ -584,7 +584,7 @@
       "room_id": "assayer/domain",
       "symbol_name": "ProbeExpectation",
       "direction": "inbound_port",
-      "has_circuit_breaker": false,
+      "has_circuit_breaker": true,
       "redline_status": "existing"
     },
     {
@@ -592,7 +592,7 @@
       "room_id": "assayer/domain",
       "symbol_name": "ProbeLanguage",
       "direction": "inbound_port",
-      "has_circuit_breaker": false,
+      "has_circuit_breaker": true,
       "redline_status": "existing"
     },
     {
@@ -608,7 +608,7 @@
       "room_id": "assayer/domain",
       "symbol_name": "ReviewDecision",
       "direction": "inbound_port",
-      "has_circuit_breaker": false,
+      "has_circuit_breaker": true,
       "redline_status": "existing"
     },
     {
@@ -616,7 +616,7 @@
       "room_id": "assayer/domain",
       "symbol_name": "ReviewLensKind",
       "direction": "inbound_port",
-      "has_circuit_breaker": false,
+      "has_circuit_breaker": true,
       "redline_status": "existing"
     },
     {
@@ -720,7 +720,7 @@
       "room_id": "assayer/domain",
       "symbol_name": "WitnessVerdict",
       "direction": "inbound_port",
-      "has_circuit_breaker": false,
+      "has_circuit_breaker": true,
       "redline_status": "existing"
     },
     {
@@ -924,6 +924,46 @@
       "redline_status": "existing"
     },
     {
+      "pin_id": "assayer/lenses::in:AGY_PROVIDER_PREFIX",
+      "room_id": "assayer/lenses",
+      "symbol_name": "AGY_PROVIDER_PREFIX",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:AgyRunnerFn",
+      "room_id": "assayer/lenses",
+      "symbol_name": "AgyRunnerFn",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:AgyTurnResult",
+      "room_id": "assayer/lenses",
+      "symbol_name": "AgyTurnResult",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:DEFAULT_AUTHOR_MODEL",
+      "room_id": "assayer/lenses",
+      "symbol_name": "DEFAULT_AUTHOR_MODEL",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:DEFAULT_REVIEWER_MODEL",
+      "room_id": "assayer/lenses",
+      "symbol_name": "DEFAULT_REVIEWER_MODEL",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
       "pin_id": "assayer/lenses::in:LensCandidateFinding",
       "room_id": "assayer/lenses",
       "symbol_name": "LensCandidateFinding",
@@ -943,6 +983,30 @@
       "pin_id": "assayer/lenses::in:LensReviewOutput",
       "room_id": "assayer/lenses",
       "symbol_name": "LensReviewOutput",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:LensRuntimeContext",
+      "room_id": "assayer/lenses",
+      "symbol_name": "LensRuntimeContext",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:VaultSecretFetcherFn",
+      "room_id": "assayer/lenses",
+      "symbol_name": "VaultSecretFetcherFn",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:build_antigravity_model",
+      "room_id": "assayer/lenses",
+      "symbol_name": "build_antigravity_model",
       "direction": "inbound_port",
       "has_circuit_breaker": true,
       "redline_status": "existing"
@@ -972,6 +1036,38 @@
       "redline_status": "existing"
     },
     {
+      "pin_id": "assayer/lenses::in:discover_provider_secret_uri",
+      "room_id": "assayer/lenses",
+      "symbol_name": "discover_provider_secret_uri",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:parse_antigravity_model_id",
+      "room_id": "assayer/lenses",
+      "symbol_name": "parse_antigravity_model_id",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:resolve_provider_secret",
+      "room_id": "assayer/lenses",
+      "symbol_name": "resolve_provider_secret",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:resolve_runtime_lens_model",
+      "room_id": "assayer/lenses",
+      "symbol_name": "resolve_runtime_lens_model",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
       "pin_id": "assayer/lenses::in:run_adversarial_review",
       "room_id": "assayer/lenses",
       "symbol_name": "run_adversarial_review",
@@ -984,7 +1080,7 @@
       "room_id": "assayer/sandbox",
       "symbol_name": "EphemeralSnapshot",
       "direction": "inbound_port",
-      "has_circuit_breaker": false,
+      "has_circuit_breaker": true,
       "redline_status": "existing"
     },
     {
@@ -1008,7 +1104,7 @@
       "room_id": "assayer/sandbox",
       "symbol_name": "TargetImmutabilityError",
       "direction": "inbound_port",
-      "has_circuit_breaker": false,
+      "has_circuit_breaker": true,
       "redline_status": "existing"
     },
     {
@@ -1088,7 +1184,7 @@
       "room_id": "assayer/gateway",
       "symbol_name": "out->assayer/domain",
       "direction": "outbound_port",
-      "has_circuit_breaker": false,
+      "has_circuit_breaker": true,
       "redline_status": "existing"
     },
     {
@@ -1112,7 +1208,7 @@
       "room_id": "assayer/lenses",
       "symbol_name": "out->assayer/domain",
       "direction": "outbound_port",
-      "has_circuit_breaker": false,
+      "has_circuit_breaker": true,
       "redline_status": "existing"
     },
     {
@@ -1128,7 +1224,7 @@
       "room_id": "assayer/sandbox",
       "symbol_name": "out->assayer/domain",
       "direction": "outbound_port",
-      "has_circuit_breaker": false,
+      "has_circuit_breaker": true,
       "redline_status": "existing"
     }
   ],
@@ -1308,6 +1404,12 @@
       "guard_kind": "validate_call"
     },
     {
+      "breaker_id": "assayer/lenses::cb:AgyTurnResult",
+      "room_id": "assayer/lenses",
+      "symbol_name": "AgyTurnResult",
+      "guard_kind": "strict_schema"
+    },
+    {
       "breaker_id": "assayer/lenses::cb:LensCandidateFinding",
       "room_id": "assayer/lenses",
       "symbol_name": "LensCandidateFinding",
@@ -1318,6 +1420,12 @@
       "room_id": "assayer/lenses",
       "symbol_name": "LensReviewOutput",
       "guard_kind": "strict_schema"
+    },
+    {
+      "breaker_id": "assayer/lenses::cb:build_antigravity_model",
+      "room_id": "assayer/lenses",
+      "symbol_name": "build_antigravity_model",
+      "guard_kind": "validate_call"
     },
     {
       "breaker_id": "assayer/lenses::cb:build_lens_agent",
@@ -1335,6 +1443,30 @@
       "breaker_id": "assayer/lenses::cb:collect_snapshot_review_context",
       "room_id": "assayer/lenses",
       "symbol_name": "collect_snapshot_review_context",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/lenses::cb:discover_provider_secret_uri",
+      "room_id": "assayer/lenses",
+      "symbol_name": "discover_provider_secret_uri",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/lenses::cb:parse_antigravity_model_id",
+      "room_id": "assayer/lenses",
+      "symbol_name": "parse_antigravity_model_id",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/lenses::cb:resolve_provider_secret",
+      "room_id": "assayer/lenses",
+      "symbol_name": "resolve_provider_secret",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/lenses::cb:resolve_runtime_lens_model",
+      "room_id": "assayer/lenses",
+      "symbol_name": "resolve_runtime_lens_model",
       "guard_kind": "validate_call"
     },
     {
@@ -1428,7 +1560,7 @@
         "read_bounded_text"
       ],
       "call_count": 13,
-      "has_breaker_guard": false,
+      "has_breaker_guard": true,
       "redline_status": "existing"
     },
     {
@@ -1462,16 +1594,19 @@
       "source_room": "assayer/lenses",
       "target_room": "assayer/domain",
       "port_symbols": [
+        "InstanceGuard",
         "LoopBudget",
         "ReviewerSuiteConfig",
         "VerifiedReviewFinding",
         "WitnessExecutionReceipt",
         "clamp_probe_timeout_sec",
+        "classify_model_family",
         "compute_sha256_hex",
+        "parse_secret_uri",
         "read_bounded_text"
       ],
-      "call_count": 7,
-      "has_breaker_guard": false,
+      "call_count": 19,
+      "has_breaker_guard": true,
       "redline_status": "existing"
     },
     {
@@ -1481,9 +1616,10 @@
       "port_symbols": [
         "execute_counterexample_probe",
         "materialize_ephemeral_snapshot",
+        "scrub_probe_environment",
         "verify_target_immutability"
       ],
-      "call_count": 4,
+      "call_count": 5,
       "has_breaker_guard": true,
       "redline_status": "existing"
     },
@@ -1499,7 +1635,7 @@
         "compute_sha256_hex"
       ],
       "call_count": 9,
-      "has_breaker_guard": false,
+      "has_breaker_guard": true,
       "redline_status": "existing"
     }
   ],
@@ -1568,6 +1704,13 @@
       "redline_status": "existing"
     },
     {
+      "riser_id": "assayer/lenses=>riser:subprocess_io:subprocess",
+      "room_id": "assayer/lenses",
+      "kind": "subprocess_io",
+      "target_name": "subprocess",
+      "redline_status": "existing"
+    },
+    {
       "riser_id": "assayer/sandbox=>riser:external_package:pydantic",
       "room_id": "assayer/sandbox",
       "kind": "external_package",
@@ -1584,5 +1727,5 @@
   ],
   "invariant_pins": [],
   "redlines": [],
-  "netlist_digest": "sha256:bc49fe6f2f2ab83ea1ea43d28786efc745dd2c6f39cbf4959a435cbfe75967d7"
+  "netlist_digest": "sha256:613a5fc8d299f0814b9838ed47a0a5e80fca43f4405d5be54316ac2ab75dc4ef"
 }
