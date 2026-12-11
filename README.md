@@ -13,14 +13,17 @@
 
 - **`src/assayer/domain/`** — Closed Pydantic models (`CounterexampleProbe`, `WitnessExecutionReceipt`, `WholeClassClosureSpec`, `VerifiedReviewFinding`, `AdversarialReviewReport`, `ReviewerSuiteConfig`), cross-family epistemic routing (`antigravity`, `anthropic`, `google`, `openai`), and Z3-proved arithmetic/veto kernel (`clamp_probe_timeout_sec`, `compute_confidence_bps`, `resolve_review_decision_code`).
 - **`src/assayer/sandbox/`** — Ephemeral snapshot replication (`materialize_ephemeral_snapshot`), composite working-tree + `.git/index` SHA-256 attestation (`verify_target_immutability`), and secret-scrubbed polyglot probe runner (`execute_counterexample_probe`).
-- **`src/assayer/lenses/`** — Orthogonal prompt builders, schema-locked Pydantic-AI specialist builders (`build_lens_agent`), and parallel `asyncio.TaskGroup` orchestrator (`run_adversarial_review`).
+- **`src/assayer/lenses/`** — Orthogonal prompt builders, schema-locked Pydantic-AI specialist builders (`build_lens_agent`), zero-credential Antigravity CLI (`antigravity:<slug>` via `agy --print`) and vault-backed (`pass://`, `keychain://`, `op://`, `env://` + user `jezz/config.toml`) runtime model resolution (`resolve_runtime_lens_model`), and parallel `asyncio.TaskGroup` orchestrator (`run_adversarial_review`).
 - **`src/assayer/gateway/`** — Dry-run-by-default HTTPS REST v3 GitHub PR review publisher (`publish_github_pr_review`), stream-injected CLI (`run_assayer_cli`), workspace-jailed `stdio` MCP server (`build_assayer_mcp_server`), portable Antigravity plugin installer (`install_assayer_plugin`), and governance artifact sealer (`seal_assayer_workspace`).
 
 ## CLI & MCP Usage
 
 ```bash
-# Run 4-lens witness-gated adversarial review against a checkout (zero target mutation)
+# Run 4-lens witness-gated adversarial review (defaults to zero-credential antigravity:claude-sonnet-5-5-medium against google:gemini-3.8-flash)
 uv run assayer review --root . --label futileandstupid/assayer --format markdown
+
+# Review non-Google authored code with Gemini (auto-resolves pass://, keychain://, op://, or env:// from pyproject.toml or user jezz/config.toml)
+uv run assayer review --root . --author-model antigravity:claude-sonnet-5-5-medium --reviewer-model google:gemini-3.8-flash --format markdown
 
 # Plan a dry-run GitHub REST v3 PR review (0 network calls unless --apply is passed)
 uv run assayer pr --report report.json --repo futileandstupid/assayer --pr 1 --sha deadbeef --author dev --bot assayer-bot

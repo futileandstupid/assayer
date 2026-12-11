@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "assayer": {
+      "command": "sh",
+      "args": [
+        "-c",
+        "REPO_ROOT=\"$(CDPATH= cd -- \"${PLUGIN_ROOT:-.}/../../..\" && pwd)\"; ASSAYER_BIN=\"$REPO_ROOT/.venv/bin/assayer\"; [ -x \"$ASSAYER_BIN\" ] || ASSAYER_BIN=assayer; exec \"$ASSAYER_BIN\" mcp --root \"$REPO_ROOT\""
+      ]
+    }
+  }
+}

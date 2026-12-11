@@ -10,6 +10,6 @@ dist/
 blueprint.html
 .DS_Store
 .idea/
-skills/
+/skills/
 .jezz/memory.json
 

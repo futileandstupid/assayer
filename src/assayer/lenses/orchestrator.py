@@ -26,6 +26,7 @@ from assayer.domain import (
     compute_sha256_hex,
 )
 from assayer.lenses.prompts import collect_snapshot_review_context
+from assayer.lenses.providers import LensRuntimeContext, resolve_runtime_lens_model
 from assayer.lenses.specialists import (
     LensCandidateFinding,
     LensModelResolver,
@@ -55,14 +56,16 @@ async def _invoke_lens_specialist(
     suite_config: ReviewerSuiteConfig,
     context_prompt: str,
     model_resolver: LensModelResolver | None,
-    deadline_sec: int,
+    runtime_ctx: LensRuntimeContext,
 ) -> LensReviewOutput:
     model_id = suite_config.model_for_lens(lens)
     effective_model = (
-        model_resolver(lens, model_id) if model_resolver is not None else model_id
+        model_resolver(lens, model_id)
+        if model_resolver is not None
+        else resolve_runtime_lens_model(lens, model_id, context=runtime_ctx)
     )
     agent = build_lens_agent(lens, effective_model)
-    async with asyncio.timeout(deadline_sec):
+    async with asyncio.timeout(runtime_ctx.timeout_sec):
         run_result = await agent.run(context_prompt)
     return run_result.output
 
@@ -184,6 +187,11 @@ async def run_adversarial_review(
     """Fan out all 4 lenses via TaskGroup, execute probes in isolated snapshots, and seal report."""
     effective_suite = suite_config if suite_config is not None else ReviewerSuiteConfig()
     deadline_sec = clamp_probe_timeout_sec(review_timeout_sec)
+    runtime_ctx = LensRuntimeContext(
+        suite_config=effective_suite,
+        workspace_root=target_root.resolve(),
+        timeout_sec=deadline_sec,
+    )
 
     with materialize_ephemeral_snapshot(target_root) as outer_snapshot:
         context_prompt = collect_snapshot_review_context(outer_snapshot.snapshot_root)
@@ -197,7 +205,7 @@ async def run_adversarial_review(
                             effective_suite,
                             context_prompt,
                             model_resolver,
-                            deadline_sec,
+                            runtime_ctx,
                         )
                     )
         outputs = tuple(lens_tasks[lens].result() for lens in ALL_REVIEW_LENSES)
