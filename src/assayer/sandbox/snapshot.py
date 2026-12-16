@@ -26,6 +26,7 @@ _IO_CHUNK_BYTES: Final[int] = 65_536
 _MAX_TREE_ENTRIES: Final[int] = 200_000
 _MAX_FILE_CHUNKS: Final[int] = 16_384
 _GIT_DIR_NAME: Final[str] = ".git"
+_SNAPSHOT_EXCLUDED_DIRS: Final[frozenset[str]] = frozenset({_GIT_DIR_NAME, ".venv"})
 _GIT_STATE_FILES: Final[tuple[str, ...]] = ("HEAD", "index")
 
 type _TempDirGuard = Annotated[
@@ -166,7 +167,7 @@ def _replicate_entry_into_snapshot(
 def _copy_working_tree_to_snapshot(resolved_source: Path, snapshot_root: Path) -> None:
     copy_budget = LoopBudget(_MAX_TREE_ENTRIES)
     for dirpath, dirnames, filenames in os.walk(resolved_source, topdown=True, followlinks=False):
-        dirnames[:] = sorted(name for name in dirnames if name != _GIT_DIR_NAME)
+        dirnames[:] = sorted(name for name in dirnames if name not in _SNAPSHOT_EXCLUDED_DIRS)
         current_dir = Path(dirpath)
         for dirname in dirnames:
             copy_budget.tick()

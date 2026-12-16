@@ -27,6 +27,7 @@ from assayer.gateway.sealer import seal_assayer_workspace
 from assayer.lenses import (
     DEFAULT_AUTHOR_MODEL,
     DEFAULT_REVIEWER_MODEL,
+    LensModelResolver,
     run_adversarial_review,
 )
 from assayer.sandbox import compute_target_tree_digest
@@ -60,6 +61,22 @@ def _configure_review_parser(review_p: argparse.ArgumentParser) -> None:
         choices=("json", "markdown"),
         default="json",
         help="Report projection format.",
+    )
+    review_p.add_argument(
+        "--baseline-report",
+        default=None,
+        help="Relative path to baseline AdversarialReviewReport JSON for witness replay.",
+    )
+    review_p.add_argument(
+        "--write-report",
+        default=None,
+        help="Relative path under working directory to write JSON review report.",
+    )
+    review_p.add_argument(
+        "--include-harness",
+        action="store_true",
+        default=False,
+        help="Include upstream .agents/plugins/jezz harness files in prompt assembly.",
     )
 
 
@@ -114,21 +131,51 @@ def _build_cli_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _handle_review_cmd(ns: argparse.Namespace, stdout: TextIO, base_dir: Path) -> int:
+def _load_optional_baseline_report(
+    base_dir: Path,
+    raw_relpath: object,
+) -> AdversarialReviewReport | None:
+    if raw_relpath is None:
+        return None
+    baseline_path = ContainedPath.from_parts(base_dir, str(raw_relpath))
+    return AdversarialReviewReport.model_validate_json(read_bounded_text(baseline_path))
+
+
+def _resolve_optional_write_report(base_dir: Path, raw_relpath: object) -> ContainedPath | None:
+    if raw_relpath is None:
+        return None
+    return ContainedPath.from_parts(base_dir, str(raw_relpath))
+
+
+def _handle_review_cmd(
+    ns: argparse.Namespace,
+    stdout: TextIO,
+    base_dir: Path,
+    model_resolver: LensModelResolver | None = None,
+) -> int:
     target = _resolve_root_arg(base_dir, str(ns.root))
+    baseline = _load_optional_baseline_report(base_dir, ns.baseline_report)
+    write_target = _resolve_optional_write_report(base_dir, ns.write_report)
     suite = ReviewerSuiteConfig(
         author_model=str(ns.author_model),
         default_reviewer_model=str(ns.reviewer_model),
         require_distinct_author_family=True,
     )
     report = asyncio.run(
-        run_adversarial_review(target, target_label=str(ns.label), suite_config=suite)
+        run_adversarial_review(
+            target,
+            target_label=str(ns.label),
+            suite_config=suite,
+            model_resolver=model_resolver,
+            baseline_report=baseline,
+            include_harness=bool(ns.include_harness),
+        )
     )
-    rendered = (
-        report.model_dump_json(indent=2)
-        if str(ns.output_format) == "json"
-        else report.to_markdown()
-    )
+    json_payload = report.model_dump_json(indent=2)
+    if write_target is not None:
+        write_target.resolved_path.parent.mkdir(parents=True, exist_ok=True)
+        write_target.resolved_path.write_text(json_payload + "\n", encoding="utf-8")
+    rendered = json_payload if str(ns.output_format) == "json" else report.to_markdown()
     stdout.write(rendered + "\n")
     return 1 if report.decision == ReviewDecision.REQUEST_CHANGES else 0
 
@@ -201,6 +248,7 @@ def run_assayer_cli(
     stdout: GuardedTextStream,
     stderr: GuardedTextStream,
     cwd: Path | None = None,
+    model_resolver: LensModelResolver | None = None,
 ) -> int:
     """Parse argv, execute requested Assayer subcommand, and write structured output to streams."""
     base_dir = cwd.resolve() if cwd is not None else Path.cwd().resolve()
@@ -213,11 +261,14 @@ def run_assayer_cli(
         stderr.write(f"assayer argument error: {exc}\n")
         return 2
 
-    handler = _CLI_DISPATCH.get(str(parsed_ns.subcommand))
+    subcommand = str(parsed_ns.subcommand)
+    handler = _CLI_DISPATCH.get(subcommand)
     if handler is None:
         stderr.write(f"assayer error: unknown subcommand '{parsed_ns.subcommand}'.\n")
         return 2
     try:
+        if subcommand == "review":
+            return _handle_review_cmd(parsed_ns, stdout, base_dir, model_resolver)
         return handler(parsed_ns, stdout, base_dir)
     except (
         FileExistsError,

@@ -54,6 +54,7 @@ type MaxStepsInt = Annotated[int, Field(ge=1, le=10_000_000)]
 type MaxReadBytesInt = Annotated[int, Field(ge=1, le=10_000_000)]
 
 ALLOWED_SECRET_URI_SCHEMES: Final[frozenset[str]] = frozenset({"env", "pass", "op", "keychain"})
+WITNESS_STDOUT_MARKER: Final[str] = "ASSAYER_WITNESS_VERIFIED"
 _ENV_VAR_RE: Final[re.Pattern[str]] = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,127}\Z")
 _SEGMENT_COUNTS_BY_SCHEME: Final[Mapping[str, frozenset[int]]] = MappingProxyType(
     {
@@ -307,6 +308,7 @@ class ProbeLanguage(StrEnum):
 class ProbeExpectation(StrEnum):
     """Expected subprocess outcome proving a counterexample or claim mismatch."""
 
+    EXPECT_WITNESS_SENTINEL = "expect_witness_sentinel"
     EXPECT_EXIT_ZERO = "expect_exit_zero"
     EXPECT_NONZERO_EXIT = "expect_nonzero_exit"
     EXPECT_TIMEOUT = "expect_timeout"
@@ -394,7 +396,7 @@ class CounterexampleProbe(BaseModel):
         WIRE_TUPLE_VALIDATOR,
         Field(max_length=16),
     ] = ()
-    expectation: ProbeExpectation = ProbeExpectation.EXPECT_EXIT_ZERO
+    expectation: ProbeExpectation = ProbeExpectation.EXPECT_WITNESS_SENTINEL
     claim_mismatch_probe: bool = False
     timeout_sec: ClampedTimeoutSec = 15
     max_output_bytes: OutputByteLimit = 65_536
@@ -442,6 +444,7 @@ class VerifiedReviewFinding(BaseModel):
     confidence_bps: ConfidenceBps
     witness_receipt: WitnessExecutionReceipt
     closure_spec: WholeClassClosureSpec | None = None
+    probe: CounterexampleProbe | None = None
 
     def _verify_closure_requirement(self) -> Self:
         if self.is_verified_witness and self.closure_spec is None:
@@ -463,6 +466,29 @@ class VerifiedReviewFinding(BaseModel):
     def is_blocking(self) -> bool:
         """Return True iff finding is verified and carries CRITICAL or HIGH severity."""
         return self.is_verified_witness and self.severity in _BLOCKING_SEVERITIES
+
+
+_SEVERITY_RANK_BY_LEVEL: Final[Mapping[FindingSeverity, int]] = MappingProxyType(
+    {
+        FindingSeverity.CRITICAL: 4,
+        FindingSeverity.HIGH: 3,
+        FindingSeverity.MEDIUM: 2,
+        FindingSeverity.LOW: 1,
+    }
+)
+
+
+def _canonical_finding_sort_key(
+    item: VerifiedReviewFinding,
+) -> tuple[int, int, str, int, str, str]:
+    return (
+        -_SEVERITY_RANK_BY_LEVEL[item.severity],
+        -item.confidence_bps,
+        item.rel_path,
+        item.line,
+        item.symbol,
+        item.finding_id,
+    )
 
 
 def _count_decision_buckets(
@@ -522,6 +548,15 @@ class AdversarialReviewReport(BaseModel):
     blocking_finding_count: ProbeCount = 0
     overall_confidence_bps: ConfidenceBps = 0
     decision: ReviewDecision = ReviewDecision.APPROVE
+    compartment_digests: Annotated[
+        dict[IdentifierStr, Sha256DigestStr],
+        Field(max_length=512),
+    ] = Field(default_factory=dict)
+    replayed_probes: Annotated[
+        tuple[CounterexampleProbe, ...],
+        WIRE_TUPLE_VALIDATOR,
+        Field(max_length=512),
+    ] = ()
 
     def _verify_report_invariants(self) -> Self:
         if self.pre_review_digest != self.post_review_digest:
@@ -589,21 +624,50 @@ class AdversarialReviewReport(BaseModel):
                 continue
             verified.append(item)
 
-        crit, high, med_low, unv = _count_decision_buckets(verified, quarantined)
+        sorted_verified = tuple(sorted(verified, key=_canonical_finding_sort_key))
+        sorted_quarantined = tuple(sorted(quarantined, key=_canonical_finding_sort_key))
+        crit, high, med_low, unv = _count_decision_buckets(sorted_verified, sorted_quarantined)
         decision = _DECISION_BY_CODE[resolve_review_decision_code(crit, high, med_low, unv)]
-        total_evaluated = len(verified) + discarded
-        confidence = compute_confidence_bps(len(verified), total_evaluated)
+        total_evaluated = len(sorted_verified) + discarded
+        confidence = compute_confidence_bps(len(sorted_verified), total_evaluated)
         return cls(
             target_label=target_label,
             pre_review_digest=pre_review_digest,
             post_review_digest=post_review_digest,
             lenses_executed=tuple(lenses_executed),
-            verified_findings=tuple(verified),
-            quarantined_hypotheses=tuple(quarantined),
+            verified_findings=sorted_verified,
+            quarantined_hypotheses=sorted_quarantined,
             discarded_false_positive_count=discarded,
             blocking_finding_count=crit + high,
             overall_confidence_bps=confidence,
             decision=decision,
+        )
+
+    @validate_call(config=CALL_CONFIG)
+    def with_baseline_metadata(
+        self,
+        *,
+        compartment_digests: Annotated[
+            Mapping[IdentifierStr, Sha256DigestStr],
+            Field(max_length=512),
+        ]
+        | None = None,
+        replayed_probes: Annotated[
+            Sequence[CounterexampleProbe],
+            Field(max_length=512),
+        ] = (),
+    ) -> Self:
+        """Return an immutable copy annotated with compartment digests and replayed probes."""
+        digests_dict = (
+            dict(compartment_digests)
+            if compartment_digests is not None
+            else dict(self.compartment_digests)
+        )
+        return self.model_copy(
+            update={
+                "compartment_digests": digests_dict,
+                "replayed_probes": tuple(replayed_probes),
+            }
         )
 
     @validate_call(config=CALL_CONFIG, validate_return=True)

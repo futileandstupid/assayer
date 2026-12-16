@@ -24,8 +24,8 @@
       "wall_rating": "compartment_wall",
       "module_count": 4,
       "max_modules": 35,
-      "public_symbol_count": 26,
-      "breaker_count": 16,
+      "public_symbol_count": 27,
+      "breaker_count": 17,
       "topological_rank": 4,
       "redline_status": "existing"
     },
@@ -48,10 +48,10 @@
       "member_id": ".",
       "language": "python",
       "wall_rating": "compartment_wall",
-      "module_count": 6,
+      "module_count": 7,
       "max_modules": 35,
-      "public_symbol_count": 13,
-      "breaker_count": 12,
+      "public_symbol_count": 17,
+      "breaker_count": 16,
       "topological_rank": 2,
       "redline_status": "existing"
     },
@@ -63,8 +63,8 @@
       "wall_rating": "compartment_wall",
       "module_count": 3,
       "max_modules": 35,
-      "public_symbol_count": 10,
-      "breaker_count": 8,
+      "public_symbol_count": 11,
+      "breaker_count": 9,
       "topological_rank": 3,
       "redline_status": "existing"
     }
@@ -260,6 +260,22 @@
       "redline_status": "existing"
     },
     {
+      "pin_id": "assayer::in:WITNESS_SENTINEL_EXIT_CODE",
+      "room_id": "assayer",
+      "symbol_name": "WITNESS_SENTINEL_EXIT_CODE",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:WITNESS_STDOUT_MARKER",
+      "room_id": "assayer",
+      "symbol_name": "WITNESS_STDOUT_MARKER",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
       "pin_id": "assayer::in:WholeClassClosureSpec",
       "room_id": "assayer",
       "symbol_name": "WholeClassClosureSpec",
@@ -295,6 +311,14 @@
       "pin_id": "assayer::in:classify_model_family",
       "room_id": "assayer",
       "symbol_name": "classify_model_family",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer::in:classify_sentinel_exit_match",
+      "room_id": "assayer",
+      "symbol_name": "classify_sentinel_exit_match",
       "direction": "inbound_port",
       "has_circuit_breaker": true,
       "redline_status": "existing"
@@ -580,6 +604,14 @@
       "redline_status": "existing"
     },
     {
+      "pin_id": "assayer/domain::in:ProbeExitCodeInput",
+      "room_id": "assayer/domain",
+      "symbol_name": "ProbeExitCodeInput",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
       "pin_id": "assayer/domain::in:ProbeExpectation",
       "room_id": "assayer/domain",
       "symbol_name": "ProbeExpectation",
@@ -700,6 +732,22 @@
       "redline_status": "existing"
     },
     {
+      "pin_id": "assayer/domain::in:WITNESS_SENTINEL_EXIT_CODE",
+      "room_id": "assayer/domain",
+      "symbol_name": "WITNESS_SENTINEL_EXIT_CODE",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:WITNESS_STDOUT_MARKER",
+      "room_id": "assayer/domain",
+      "symbol_name": "WITNESS_STDOUT_MARKER",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
       "pin_id": "assayer/domain::in:WholeClassClosureSpec",
       "room_id": "assayer/domain",
       "symbol_name": "WholeClassClosureSpec",
@@ -735,6 +783,14 @@
       "pin_id": "assayer/domain::in:classify_model_family",
       "room_id": "assayer/domain",
       "symbol_name": "classify_model_family",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/domain::in:classify_sentinel_exit_match",
+      "room_id": "assayer/domain",
+      "symbol_name": "classify_sentinel_exit_match",
       "direction": "inbound_port",
       "has_circuit_breaker": true,
       "redline_status": "existing"
@@ -948,6 +1004,22 @@
       "redline_status": "existing"
     },
     {
+      "pin_id": "assayer/lenses::in:CompartmentReviewContext",
+      "room_id": "assayer/lenses",
+      "symbol_name": "CompartmentReviewContext",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:CompartmentShardTuple",
+      "room_id": "assayer/lenses",
+      "symbol_name": "CompartmentShardTuple",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
       "pin_id": "assayer/lenses::in:DEFAULT_AUTHOR_MODEL",
       "room_id": "assayer/lenses",
       "symbol_name": "DEFAULT_AUTHOR_MODEL",
@@ -1028,6 +1100,22 @@
       "redline_status": "existing"
     },
     {
+      "pin_id": "assayer/lenses::in:build_static_attack_surface_ledger",
+      "room_id": "assayer/lenses",
+      "symbol_name": "build_static_attack_surface_ledger",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:collect_compartment_review_contexts",
+      "room_id": "assayer/lenses",
+      "symbol_name": "collect_compartment_review_contexts",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
       "pin_id": "assayer/lenses::in:collect_snapshot_review_context",
       "room_id": "assayer/lenses",
       "symbol_name": "collect_snapshot_review_context",
@@ -1039,6 +1127,14 @@
       "pin_id": "assayer/lenses::in:discover_provider_secret_uri",
       "room_id": "assayer/lenses",
       "symbol_name": "discover_provider_secret_uri",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/lenses::in:is_excluded_review_relpath",
+      "room_id": "assayer/lenses",
+      "symbol_name": "is_excluded_review_relpath",
       "direction": "inbound_port",
       "has_circuit_breaker": true,
       "redline_status": "existing"
@@ -1143,6 +1239,14 @@
       "pin_id": "assayer/sandbox::in:materialize_ephemeral_snapshot",
       "room_id": "assayer/sandbox",
       "symbol_name": "materialize_ephemeral_snapshot",
+      "direction": "inbound_port",
+      "has_circuit_breaker": true,
+      "redline_status": "existing"
+    },
+    {
+      "pin_id": "assayer/sandbox::in:resolve_target_venv_python",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "resolve_target_venv_python",
       "direction": "inbound_port",
       "has_circuit_breaker": true,
       "redline_status": "existing"
@@ -1302,6 +1406,12 @@
       "guard_kind": "validate_call"
     },
     {
+      "breaker_id": "assayer/domain::cb:classify_sentinel_exit_match",
+      "room_id": "assayer/domain",
+      "symbol_name": "classify_sentinel_exit_match",
+      "guard_kind": "ensure"
+    },
+    {
       "breaker_id": "assayer/domain::cb:compute_confidence_bps",
       "room_id": "assayer/domain",
       "symbol_name": "compute_confidence_bps",
@@ -1410,6 +1520,12 @@
       "guard_kind": "strict_schema"
     },
     {
+      "breaker_id": "assayer/lenses::cb:CompartmentReviewContext",
+      "room_id": "assayer/lenses",
+      "symbol_name": "CompartmentReviewContext",
+      "guard_kind": "strict_schema"
+    },
+    {
       "breaker_id": "assayer/lenses::cb:LensCandidateFinding",
       "room_id": "assayer/lenses",
       "symbol_name": "LensCandidateFinding",
@@ -1440,6 +1556,18 @@
       "guard_kind": "validate_call"
     },
     {
+      "breaker_id": "assayer/lenses::cb:build_static_attack_surface_ledger",
+      "room_id": "assayer/lenses",
+      "symbol_name": "build_static_attack_surface_ledger",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/lenses::cb:collect_compartment_review_contexts",
+      "room_id": "assayer/lenses",
+      "symbol_name": "collect_compartment_review_contexts",
+      "guard_kind": "validate_call"
+    },
+    {
       "breaker_id": "assayer/lenses::cb:collect_snapshot_review_context",
       "room_id": "assayer/lenses",
       "symbol_name": "collect_snapshot_review_context",
@@ -1449,6 +1577,12 @@
       "breaker_id": "assayer/lenses::cb:discover_provider_secret_uri",
       "room_id": "assayer/lenses",
       "symbol_name": "discover_provider_secret_uri",
+      "guard_kind": "validate_call"
+    },
+    {
+      "breaker_id": "assayer/lenses::cb:is_excluded_review_relpath",
+      "room_id": "assayer/lenses",
+      "symbol_name": "is_excluded_review_relpath",
       "guard_kind": "validate_call"
     },
     {
@@ -1512,6 +1646,12 @@
       "guard_kind": "validate_call"
     },
     {
+      "breaker_id": "assayer/sandbox::cb:resolve_target_venv_python",
+      "room_id": "assayer/sandbox",
+      "symbol_name": "resolve_target_venv_python",
+      "guard_kind": "validate_call"
+    },
+    {
       "breaker_id": "assayer/sandbox::cb:scrub_probe_environment",
       "room_id": "assayer/sandbox",
       "symbol_name": "scrub_probe_environment",
@@ -1559,7 +1699,7 @@
         "parse_secret_uri",
         "read_bounded_text"
       ],
-      "call_count": 13,
+      "call_count": 14,
       "has_breaker_guard": true,
       "redline_status": "existing"
     },
@@ -1582,10 +1722,11 @@
         "compute_target_tree_digest",
         "execute_counterexample_probe",
         "materialize_ephemeral_snapshot",
+        "resolve_target_venv_python",
         "scrub_probe_environment",
         "verify_target_immutability"
       ],
-      "call_count": 7,
+      "call_count": 8,
       "has_breaker_guard": true,
       "redline_status": "existing"
     },
@@ -1605,7 +1746,7 @@
         "parse_secret_uri",
         "read_bounded_text"
       ],
-      "call_count": 19,
+      "call_count": 24,
       "has_breaker_guard": true,
       "redline_status": "existing"
     },
@@ -1616,10 +1757,11 @@
       "port_symbols": [
         "execute_counterexample_probe",
         "materialize_ephemeral_snapshot",
+        "resolve_target_venv_python",
         "scrub_probe_environment",
         "verify_target_immutability"
       ],
-      "call_count": 5,
+      "call_count": 8,
       "has_breaker_guard": true,
       "redline_status": "existing"
     },
@@ -1632,9 +1774,10 @@
         "LoopBudget",
         "WitnessExecutionReceipt",
         "clamp_probe_timeout_sec",
+        "classify_sentinel_exit_match",
         "compute_sha256_hex"
       ],
-      "call_count": 9,
+      "call_count": 10,
       "has_breaker_guard": true,
       "redline_status": "existing"
     }
@@ -1727,5 +1870,5 @@
   ],
   "invariant_pins": [],
   "redlines": [],
-  "netlist_digest": "sha256:613a5fc8d299f0814b9838ed47a0a5e80fca43f4405d5be54316ac2ab75dc4ef"
+  "netlist_digest": "sha256:76446dfc5e86cf032e936792a5456e9e3b9201ff2b602e6eac1ec96547f09bf9"
 }

@@ -102,10 +102,10 @@ def _build_fixture_lens_outputs() -> dict[ReviewLensKind, LensReviewOutput]:
         severity=FindingSeverity.HIGH,
         rel_path="src/demo/gate.py",
         line=9,
-        symbol="allow_cmd",
+        symbol="gate.allow_cmd",
         title="Overlapping env prefix divergence",
-        summary="Same equivalence class found independently by semantic lens.",
-        closure_spec=_closure("env_prefix_allowlist_bypass", "INV-403"),
+        summary="Same target invariant found independently with distinct free-prose class.",
+        closure_spec=_closure("distinct_prose_env_prefix_divergence", "INV-401"),
         probe=CounterexampleProbe(
             probe_id="prb-sem-dup",
             language=ProbeLanguage.PYTHON,
@@ -334,3 +334,335 @@ def test_antigravity_cli_model_and_proton_pass_config_resolution(tmp_path: Path)
     assert isinstance(resolved_google, Model)
     assert fetched_uris == ["pass://AI-Keys/Gemini Developer API/API Key"]
     assert os.environ.get("GEMINI_API_KEY") == prior_gemini_env
+
+
+def _populate_sharded_context_fixture(tmp_path: Path) -> tuple[str, ...]:
+    big_filler = "X" * 24_000
+    generated_rels = (
+        "blueprint.json",
+        "dossier.json",
+        "uv.lock",
+        "package-lock.json",
+        "pnpm-lock.yaml",
+        "Cargo.lock",
+        "go.sum",
+        "mandates/MND-001.json",
+    )
+    for generated_rel in generated_rels:
+        target = tmp_path / generated_rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(
+            f'{{"generated": "{generated_rel}", "pad": "{big_filler}"}}\n',
+            encoding="utf-8",
+        )
+
+    harness_skill = tmp_path / ".agents" / "plugins" / "jezz" / "skills" / "pce" / "SKILL.md"
+    harness_skill.parent.mkdir(parents=True, exist_ok=True)
+    harness_skill.write_text("HARNESS_SKILL_SENTINEL_TOKEN\n", encoding="utf-8")
+
+    domain_py = tmp_path / "src" / "demo_pkg" / "domain" / "core.py"
+    domain_py.parent.mkdir(parents=True, exist_ok=True)
+    domain_py.write_text("DOMAIN_VALUE = 1\n", encoding="utf-8")
+
+    gateway_py = tmp_path / "src" / "demo_pkg" / "gateway" / "z_trailing.py"
+    gateway_py.parent.mkdir(parents=True, exist_ok=True)
+    gateway_py.write_text(
+        "from demo_pkg.domain import DOMAIN_VALUE\n\n"
+        "def run_gateway() -> int:\n    return DOMAIN_VALUE\n",
+        encoding="utf-8",
+    )
+
+    (tmp_path / "README.md").write_text("# Demo Readme\n", encoding="utf-8")
+    (tmp_path / "AGENTS.md").write_text("# Agents Rules\n", encoding="utf-8")
+    (tmp_path / "pyproject.toml").write_text('[project]\nname = "demo-pkg"\n', encoding="utf-8")
+    test_file = tmp_path / "tests" / "test_gateway.py"
+    test_file.parent.mkdir(parents=True, exist_ok=True)
+    test_file.write_text("def test_gw() -> None:\n    assert True\n", encoding="utf-8")
+    return generated_rels
+
+
+def test_generated_artifact_exclusion_and_compartment_sharded_context(tmp_path: Path) -> None:
+    """INV-DET-001: Exclude machine/harness bloat, prioritize src/**, and shard by compartment."""
+    import assayer.lenses.prompts as prompts_mod
+
+    excluded_names = _populate_sharded_context_fixture(tmp_path)
+    default_ctx = prompts_mod.collect_snapshot_review_context(tmp_path, max_total_chars=60_000)
+    for excluded_name in excluded_names:
+        assert f"`{excluded_name}`" not in default_ctx
+    assert "HARNESS_SKILL_SENTINEL_TOKEN" not in default_ctx
+    assert "src/demo_pkg/gateway/z_trailing.py" in default_ctx
+    assert default_ctx.index("src/demo_pkg/domain/core.py") < default_ctx.index("### `README.md`")
+    assert default_ctx.index("### `README.md`") < default_ctx.index("### `tests/test_gateway.py`")
+
+    harness_ctx = prompts_mod.collect_snapshot_review_context(
+        tmp_path,
+        max_total_chars=60_000,
+        include_harness=True,
+    )
+    assert "HARNESS_SKILL_SENTINEL_TOKEN" in harness_ctx
+    assert "`blueprint.json`" not in harness_ctx
+
+    shards = prompts_mod.collect_compartment_review_contexts(tmp_path)
+    by_comp = {shard.compartment_id: shard for shard in shards}
+    assert set(by_comp) == {"demo_pkg/domain", "demo_pkg/gateway"}
+    assert "src/demo_pkg/gateway/z_trailing.py" in by_comp["demo_pkg/gateway"].context_prompt
+    assert by_comp["demo_pkg/gateway"].imported_compartments == ("demo_pkg/domain",)
+    assert by_comp["demo_pkg/domain"].digest.startswith("sha256:")
+
+
+def test_pinned_zero_temperature_and_static_ast_attack_surface_ledger(tmp_path: Path) -> None:
+    """INV-DET-004: ModelSettings(temperature=0.0), sentinel prompts, and sorted AST ledger."""
+    import assayer.lenses.prompts as prompts_mod
+
+    build_ledger_fn = prompts_mod.build_static_attack_surface_ledger
+    sample_output = LensReviewOutput(
+        lens=ReviewLensKind.GATE_AND_ALLOWLIST_REDTEAM,
+        candidates=(),
+    )
+    for lens in ALL_REVIEW_LENSES:
+        prompt_txt = build_lens_system_prompt(lens)
+        assert "ASSAYER_WITNESS_VERIFIED" in prompt_txt
+        assert "42" in prompt_txt
+        agent = build_lens_agent(
+            lens,
+            TestModel(call_tools=[], custom_output_args=sample_output.model_dump(mode="json")),
+        )
+        assert isinstance(agent.model_settings, dict)
+        assert agent.model_settings.get("temperature") == 0.0
+
+    src_cli = tmp_path / "src" / "pkg" / "cli.py"
+    src_cli.parent.mkdir(parents=True, exist_ok=True)
+    src_cli.write_text(
+        "import argparse\n"
+        "import icontract\n"
+        "import re\n\n"
+        "TOKEN_RE = re.compile(r'^tok_[0-9]+$')\n"
+        "CMD_ALLOWLIST = frozenset({'pytest', 'ruff'})\n"
+        "SIGNING_KEYS = ('k1',)\n"
+        "BOT_TOKENS = ('t1',)\n\n"
+        "@icontract.require(lambda x: x >= 0)\n"
+        "def proved_fn(x: int) -> int:\n"
+        "    return x\n\n"
+        "def unproved_boundary(argv: list[str]) -> int:\n"
+        "    parser = argparse.ArgumentParser()\n"
+        "    sub = parser.add_subparsers(dest='cmd')\n"
+        "    rev = sub.add_parser('review')\n"
+        "    rev.add_argument('--baseline-report')\n"
+        "    try:\n"
+        "        parser.parse_args(argv)\n"
+        "    except (OSError, ValueError):\n"
+        "        return 1\n"
+        "    return 0\n",
+        encoding="utf-8",
+    )
+
+    ledger_a = build_ledger_fn(tmp_path)
+    ledger_b = build_ledger_fn(tmp_path)
+    assert ledger_a == ledger_b
+    assert "unproved_boundary" in ledger_a
+    assert "proved_fn" not in ledger_a
+    assert "review" in ledger_a
+    assert "--baseline-report" in ledger_a
+    assert "OSError" in ledger_a and "ValueError" in ledger_a
+    for const_name in ("TOKEN_RE", "CMD_ALLOWLIST", "SIGNING_KEYS", "BOT_TOKENS"):
+        assert const_name in ledger_a
+    full_ctx = prompts_mod.collect_snapshot_review_context(tmp_path)
+    expected_prefix = "# Assayer Snapshot Review Context\n## Static AST Attack-Surface Ledger"
+    assert full_ctx.startswith(expected_prefix)
+
+
+def _make_sentinel_finding(
+    finding_id: str,
+    target_loc: tuple[str, str, int],
+    inv_id: str,
+    expected_substr: str,
+    *,
+    severity: FindingSeverity = FindingSeverity.CRITICAL,
+    attack_class: str = "generic_class",
+) -> LensCandidateFinding:
+    rel_path, symbol, line = target_loc
+    return LensCandidateFinding(
+        finding_id=finding_id,
+        severity=severity,
+        rel_path=rel_path,
+        line=line,
+        symbol=symbol,
+        title=f"Finding {finding_id}",
+        summary=f"Sentinel witness for {rel_path}.",
+        closure_spec=_closure(attack_class, inv_id),
+        probe=CounterexampleProbe(
+            probe_id=f"prb-{finding_id}",
+            language=ProbeLanguage.PYTHON,
+            probe_rel_path=f".assayer_probes/{finding_id}.py",
+            probe_source=(
+                "from pathlib import Path\n"
+                f"txt = Path({rel_path!r}).read_text(encoding='utf-8')\n"
+                f"if {expected_substr!r} in txt:\n"
+                "    print('ASSAYER_WITNESS_VERIFIED')\n"
+                "    raise SystemExit(42)\n"
+                "raise SystemExit(0)\n"
+            ),
+        ),
+    )
+
+
+def test_baseline_witness_replay_and_compartment_digest_diff_scoping(tmp_path: Path) -> None:
+    """INV-DET-003: Zero-LLM witness replay plus mutated + 1-hop caller compartment scoping."""
+    dom_file = tmp_path / "src" / "app" / "domain" / "math_mod.py"
+    gw_file = tmp_path / "src" / "app" / "gateway" / "cli_mod.py"
+    sb_file = tmp_path / "src" / "app" / "sandbox" / "iso_mod.py"
+    for fp in (dom_file, gw_file, sb_file):
+        fp.parent.mkdir(parents=True, exist_ok=True)
+    dom_file.write_text("BUG_DOMAIN = True\n", encoding="utf-8")
+    gw_file.write_text(
+        "from app.domain.math_mod import BUG_DOMAIN\nUSE = BUG_DOMAIN\n",
+        encoding="utf-8",
+    )
+    sb_file.write_text("BUG_SANDBOX = True\n", encoding="utf-8")
+
+    dom_fnd = _make_sentinel_finding(
+        "fnd-dom",
+        ("src/app/domain/math_mod.py", "BUG_DOMAIN", 1),
+        "INV-501",
+        "BUG_DOMAIN = True",
+    )
+    sb_fnd = _make_sentinel_finding(
+        "fnd-sb",
+        ("src/app/sandbox/iso_mod.py", "BUG_SANDBOX", 1),
+        "INV-502",
+        "BUG_SANDBOX = True",
+    )
+    suite_cfg = ReviewerSuiteConfig(
+        author_model="google:gemini-3.8-pro",
+        default_reviewer_model="anthropic:claude-sonnet-4-6",
+        require_distinct_author_family=True,
+    )
+    run1_calls = 0
+
+    def _run1_resolver(lens: ReviewLensKind, _model_id: str) -> TestModel:
+        nonlocal run1_calls
+        run1_calls += 1
+        cands = (dom_fnd, sb_fnd) if lens == ReviewLensKind.GATE_AND_ALLOWLIST_REDTEAM else ()
+        out = LensReviewOutput(lens=lens, candidates=cands)
+        return TestModel(call_tools=[], custom_output_args=out.model_dump(mode="json"))
+
+    report1 = asyncio.run(
+        run_adversarial_review(tmp_path, suite_config=suite_cfg, model_resolver=_run1_resolver)
+    )
+    assert set(report1.compartment_digests) == {"app/domain", "app/gateway", "app/sandbox"}
+    assert {f.finding_id for f in report1.verified_findings} == {"fnd-dom", "fnd-sb"}
+
+    def _forbid_llm(_lens: ReviewLensKind, _model_id: str) -> TestModel:
+        msg = "LLM must not be invoked when compartment digests match baseline"
+        raise AssertionError(msg)
+
+    report2 = asyncio.run(
+        run_adversarial_review(
+            tmp_path,
+            suite_config=suite_cfg,
+            model_resolver=_forbid_llm,
+            baseline_report=report1,
+        )
+    )
+    assert {f.finding_id for f in report2.verified_findings} == {"fnd-dom", "fnd-sb"}
+    assert len(report2.replayed_probes) == 2
+
+    sb_file.write_text("BUG_SANDBOX = False\n", encoding="utf-8")
+    run3_calls = 0
+
+    def _empty_resolver(lens: ReviewLensKind, _model_id: str) -> TestModel:
+        nonlocal run3_calls
+        run3_calls += 1
+        out = LensReviewOutput(lens=lens, candidates=())
+        return TestModel(call_tools=[], custom_output_args=out.model_dump(mode="json"))
+
+    report3 = asyncio.run(
+        run_adversarial_review(
+            tmp_path,
+            suite_config=suite_cfg,
+            model_resolver=_empty_resolver,
+            baseline_report=report1,
+        )
+    )
+    assert run3_calls == 4
+    assert {f.finding_id for f in report3.verified_findings} == {"fnd-dom"}
+
+    dom_file.write_text("BUG_DOMAIN = True\nEXTRA = 2\n", encoding="utf-8")
+    run4_calls = 0
+
+    def _run4_resolver(lens: ReviewLensKind, _model_id: str) -> TestModel:
+        nonlocal run4_calls
+        run4_calls += 1
+        out = LensReviewOutput(lens=lens, candidates=())
+        return TestModel(call_tools=[], custom_output_args=out.model_dump(mode="json"))
+
+    report4 = asyncio.run(
+        run_adversarial_review(
+            tmp_path,
+            suite_config=suite_cfg,
+            model_resolver=_run4_resolver,
+            baseline_report=report3,
+        )
+    )
+    assert run4_calls == 8
+    assert {f.finding_id for f in report4.verified_findings} == {"fnd-dom"}
+
+
+def test_canonical_finding_deduplication_and_deterministic_sort_order(tmp_path: Path) -> None:
+    """INV-DET-005: Canonical (rel_path, leaf_symbol, invariant_id) dedup & deterministic order."""
+    mod_file = tmp_path / "src" / "pkg" / "gate.py"
+    mod_file.parent.mkdir(parents=True, exist_ok=True)
+    mod_file.write_text("MARKER_OK = 1\n", encoding="utf-8")
+
+    dup_high = _make_sentinel_finding(
+        "fnd-dup-high",
+        ("src/pkg/gate.py", "GateClass.allow_cmd", 14),
+        "INV-det-77",
+        "MARKER_OK = 1",
+        severity=FindingSeverity.HIGH,
+        attack_class="prose_variant_alpha",
+    )
+    dup_crit = _make_sentinel_finding(
+        "fnd-dup-crit",
+        ("src/pkg/gate.py", "allow_cmd", 10),
+        "INV-DET-77",
+        "MARKER_OK = 1",
+        severity=FindingSeverity.CRITICAL,
+        attack_class="completely_different_prose_beta",
+    )
+    low_item = _make_sentinel_finding(
+        "fnd-low",
+        ("src/pkg/gate.py", "helper_a", 3),
+        "INV-DET-88",
+        "MARKER_OK = 1",
+        severity=FindingSeverity.LOW,
+    )
+    high_item = _make_sentinel_finding(
+        "fnd-high-other",
+        ("src/pkg/gate.py", "helper_b", 30),
+        "INV-DET-89",
+        "MARKER_OK = 1",
+        severity=FindingSeverity.HIGH,
+    )
+    suite_cfg = ReviewerSuiteConfig(
+        author_model="google:gemini-3.8-pro",
+        default_reviewer_model="anthropic:claude-sonnet-4-6",
+        require_distinct_author_family=True,
+    )
+
+    def _run_with_order(candidates: tuple[LensCandidateFinding, ...]) -> tuple[str, ...]:
+        def _resolver(lens: ReviewLensKind, _model_id: str) -> TestModel:
+            cands = candidates if lens == ReviewLensKind.GATE_AND_ALLOWLIST_REDTEAM else ()
+            out = LensReviewOutput(lens=lens, candidates=cands)
+            return TestModel(call_tools=[], custom_output_args=out.model_dump(mode="json"))
+
+        rep = asyncio.run(
+            run_adversarial_review(tmp_path, suite_config=suite_cfg, model_resolver=_resolver)
+        )
+        return tuple(f.finding_id for f in rep.verified_findings)
+
+    forward_ids = _run_with_order((low_item, dup_high, high_item, dup_crit))
+    reverse_ids = _run_with_order((dup_crit, high_item, dup_high, low_item))
+    assert forward_ids == ("fnd-dup-crit", "fnd-high-other", "fnd-low")
+    assert reverse_ids == forward_ids
+

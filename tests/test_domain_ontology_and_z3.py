@@ -321,3 +321,72 @@ def test_contained_path_loop_budget_probe_and_secret_uri_guards(tmp_path: Path) 
             probe_rel_path="../outside.py",
             probe_source="import sys\n",
         )
+
+
+@given(
+    exit_code=st.integers(min_value=-256, max_value=1024),
+    timed_out=st.booleans(),
+    has_marker=st.booleans(),
+    has_crash=st.booleans(),
+)
+def test_z3_sentinel_exit_match_and_probe_default_expectation(
+    exit_code: int,
+    timed_out: bool,
+    has_marker: bool,
+    has_crash: bool,
+) -> None:
+    """INV-DET-002 & INV-DET-003: Z3 sentinel exit match, default sentinel, and replay fields."""
+    import assayer.domain as domain_mod
+
+    sentinel_code = domain_mod.WITNESS_SENTINEL_EXIT_CODE
+    sentinel_marker = domain_mod.WITNESS_STDOUT_MARKER
+    classify_fn = domain_mod.classify_sentinel_exit_match
+    sentinel_expectation = ProbeExpectation.EXPECT_WITNESS_SENTINEL
+
+    assert sentinel_code == 42
+    assert sentinel_marker == "ASSAYER_WITNESS_VERIFIED"
+    assert sentinel_expectation == "expect_witness_sentinel"
+
+    matched = classify_fn(exit_code, timed_out, has_marker, has_crash)
+    expected = (not timed_out) and (not has_crash) and has_marker and (exit_code == 42)
+    assert matched is expected
+
+    default_probe = CounterexampleProbe(
+        probe_id="prb-default-sentinel",
+        language=ProbeLanguage.PYTHON,
+        probe_rel_path=".assayer_probes/sentinel.py",
+        probe_source="print('ASSAYER_WITNESS_VERIFIED')\nraise SystemExit(42)\n",
+    )
+    assert default_probe.expectation == sentinel_expectation
+
+    finding = VerifiedReviewFinding(
+        finding_id="fnd-with-probe",
+        lens=ReviewLensKind.GATE_AND_ALLOWLIST_REDTEAM,
+        severity=FindingSeverity.CRITICAL,
+        rel_path="src/pkg/gate.py",
+        line=12,
+        symbol="check_gate",
+        title="Sentinel bypass reproduced",
+        summary="Sentinel probe reproduced gate bypass.",
+        confidence_bps=10_000,
+        witness_receipt=_sample_receipt(
+            WitnessVerdict.VERIFIED_COUNTEREXAMPLE,
+            "prb-default-sentinel",
+        ),
+        closure_spec=_sample_closure("INV-901"),
+        probe=default_probe,
+    )
+    report = AdversarialReviewReport.from_findings(
+        target_label="demo/repo",
+        pre_review_digest=SAMPLE_DIGEST,
+        post_review_digest=SAMPLE_DIGEST,
+        findings=(finding,),
+    ).with_baseline_metadata(
+        compartment_digests={"pkg": SAMPLE_DIGEST},
+        replayed_probes=(default_probe,),
+    )
+    roundtripped = AdversarialReviewReport.model_validate_json(report.model_dump_json())
+    assert roundtripped.compartment_digests == {"pkg": SAMPLE_DIGEST}
+    assert roundtripped.replayed_probes == (default_probe,)
+    assert roundtripped.verified_findings[0].probe == default_probe
+
