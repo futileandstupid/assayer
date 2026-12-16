@@ -5,6 +5,7 @@ from assayer.sandbox.probe_runner import (
     RawProbeOutcome,
     build_polyglot_probe_argv,
     execute_counterexample_probe,
+    resolve_target_venv_python,
     scrub_probe_environment,
 )
 from assayer.sandbox.snapshot import (
@@ -26,6 +27,7 @@ __all__ = [
     "compute_target_tree_digest",
     "execute_counterexample_probe",
     "materialize_ephemeral_snapshot",
+    "resolve_target_venv_python",
     "scrub_probe_environment",
     "verify_target_immutability",
 ]

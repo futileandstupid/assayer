@@ -1,0 +1,122 @@
+{
+  "mandate_id": "MND-ASSAYER-05-DETERMINISM-HARDENING",
+  "title": "Permit 5: Compartment-Sharded Context, Target-Venv Sentinel Probes, Witness Replay, AST Attack-Surface Ledger, and Canonical Deduplication",
+  "objective": "Eliminate run-to-run variance in assayer across prompt assembly, probe verification, baseline re-audits, sampling/AST enumeration, and finding deduplication while maintaining strict deductive Z3 proofs across domain/scoring.py.",
+  "invariants": [
+    {
+      "invariant_id": "INV-010",
+      "statement": "INV-DET-001: collect_snapshot_review_context and collect_compartment_review_contexts exclude generated artifacts, lockfiles, mandates/*.json, and .agents/plugins/jezz/** unless include_harness is True, prioritize src/** ahead of docs and tests, and shard deterministically by compartment with SHA-256 digests.",
+      "verification_symbol": "test_generated_artifact_exclusion_and_compartment_sharded_context"
+    },
+    {
+      "invariant_id": "INV-011",
+      "statement": "INV-DET-002: execute_counterexample_probe resolves read-only target .venv/bin/python without copying .venv into ephemeral snapshots, prepends <snapshot_root>/src to PYTHONPATH, defaults to EXPECT_WITNESS_SENTINEL (exit 42 + ASSAYER_WITNESS_VERIFIED) via Z3-proved classify_sentinel_exit_match, and classifies ImportError, ModuleNotFoundError, SyntaxError, NameError, and uncaught Traceback crashes as FALSIFIED_FALSE_POSITIVE.",
+      "verification_symbol": "test_target_venv_pythonpath_and_sentinel_witness_rejects_script_crashes"
+    },
+    {
+      "invariant_id": "INV-012",
+      "statement": "INV-DET-003: run_adversarial_review and assayer review --baseline-report --write-report replay prior verified CounterexampleProbes deterministically with zero LLM calls and execute LLM lenses strictly on compartments whose SHA-256 digest or 1-hop imported compartment digest changed.",
+      "verification_symbol": "test_baseline_witness_replay_and_compartment_digest_diff_scoping"
+    },
+    {
+      "invariant_id": "INV-013",
+      "statement": "INV-DET-004: build_lens_agent enforces ModelSettings(temperature=0.0) and build_static_attack_surface_ledger emits canonical sorted inventories of non-icontract public callables, argparse subcommands/flags, try/except tuples, and regex/allowlist/denylist constants prepended to review context.",
+      "verification_symbol": "test_pinned_zero_temperature_and_static_ast_attack_surface_ledger"
+    },
+    {
+      "invariant_id": "INV-014",
+      "statement": "INV-DET-005: Verified findings deduplicate canonically on (rel_path, leaf_symbol, normalized_invariant_id_or_line_bucket) independent of free-prose attack_equivalence_class and sort deterministically by (-severity_rank, -confidence_bps, rel_path, line, symbol, finding_id).",
+      "verification_symbol": "test_canonical_finding_deduplication_and_deterministic_sort_order"
+    }
+  ],
+  "write_scopes": [
+    {
+      "scope_id": "scope_domain",
+      "owned_files": [
+        "src/assayer/__init__.py",
+        "src/assayer/domain/__init__.py",
+        "src/assayer/domain/schemas.py",
+        "src/assayer/domain/scoring.py",
+        "tests/test_domain_ontology_and_z3.py"
+      ],
+      "contract_symbols": [
+        "classify_sentinel_exit_match",
+        "CounterexampleProbe",
+        "VerifiedReviewFinding",
+        "AdversarialReviewReport"
+      ],
+      "depends_on": []
+    },
+    {
+      "scope_id": "scope_sandbox",
+      "owned_files": [
+        "src/assayer/sandbox/__init__.py",
+        "src/assayer/sandbox/probe_runner.py",
+        "src/assayer/sandbox/snapshot.py",
+        "tests/test_sandbox_immutability_and_probes.py"
+      ],
+      "contract_symbols": [
+        "resolve_target_venv_python",
+        "scrub_probe_environment",
+        "build_polyglot_probe_argv",
+        "execute_counterexample_probe",
+        "materialize_ephemeral_snapshot"
+      ],
+      "depends_on": [
+        "scope_domain"
+      ]
+    },
+    {
+      "scope_id": "scope_lenses",
+      "owned_files": [
+        "src/assayer/lenses/__init__.py",
+        "src/assayer/lenses/attack_surface.py",
+        "src/assayer/lenses/orchestrator.py",
+        "src/assayer/lenses/prompts.py",
+        "src/assayer/lenses/specialists.py",
+        "tests/test_lenses_orchestrator.py"
+      ],
+      "contract_symbols": [
+        "build_static_attack_surface_ledger",
+        "collect_snapshot_review_context",
+        "collect_compartment_review_contexts",
+        "build_lens_agent",
+        "run_adversarial_review"
+      ],
+      "depends_on": [
+        "scope_domain",
+        "scope_sandbox"
+      ]
+    },
+    {
+      "scope_id": "scope_gateway",
+      "owned_files": [
+        "README.md",
+        "blueprint.json",
+        "dossier.json",
+        "permits/MND-ASSAYER-05-DETERMINISM-HARDENING.json",
+        "src/assayer/gateway/__init__.py",
+        "src/assayer/gateway/cli.py",
+        "src/assayer/gateway/mcp_server.py",
+        "tests/test_gateway_cli_mcp_and_pr.py"
+      ],
+      "contract_symbols": [
+        "run_assayer_cli",
+        "build_assayer_mcp_server"
+      ],
+      "depends_on": [
+        "scope_domain",
+        "scope_sandbox",
+        "scope_lenses"
+      ]
+    }
+  ],
+  "required_dependencies": [],
+  "consultation_targets": [],
+  "out_of_scope": [
+    "Excludes mutating, patching, or committing fixes to reviewed repositories; remediation runs strictly under target-repo jezz PCE permits.",
+    "Excludes unverified stylistic commentary and blocks UNVERIFIED_HYPOTHESIS findings from triggering REQUEST_CHANGES.",
+    "Excludes persistent webhook daemons and browser UIs in v0.1."
+  ],
+  "open_ambiguities": []
+}

@@ -31,12 +31,14 @@ MAX_CONFIDENCE_BPS: Final[int] = 10_000
 DECISION_CODE_APPROVE: Final[int] = 0
 DECISION_CODE_COMMENT: Final[int] = 1
 DECISION_CODE_REQUEST_CHANGES: Final[int] = 2
+WITNESS_SENTINEL_EXIT_CODE: Final[int] = 42
 
 type RawTimeoutSec = Annotated[int, Field(ge=-1_000_000, le=1_000_000)]
 type ClampedTimeoutSec = Annotated[int, Field(ge=1, le=120)]
 type ProbeCount = Annotated[int, Field(ge=0, le=100_000)]
 type ConfidenceBps = Annotated[int, Field(ge=0, le=10_000)]
 type DecisionCodeInt = Annotated[int, Field(ge=0, le=2)]
+type ProbeExitCodeInput = Annotated[int, Field(ge=-256, le=65_535)]
 
 
 @validate_call(config=CALL_CONFIG, validate_return=True)
@@ -131,3 +133,31 @@ def resolve_review_decision_code(
     if medium_low_verified > 0 or unverified_notes > 0:
         return DECISION_CODE_COMMENT
     return DECISION_CODE_APPROVE
+
+
+@validate_call(config=CALL_CONFIG, validate_return=True)
+@icontract.require(lambda exit_code: -256 <= exit_code <= 65_535)
+@icontract.ensure(
+    lambda exit_code, timed_out, has_sentinel_marker, has_fatal_crash, result: (
+        result
+        == (
+            (not timed_out)
+            and (not has_fatal_crash)
+            and has_sentinel_marker
+            and (exit_code == WITNESS_SENTINEL_EXIT_CODE)
+        )
+    )
+)
+def classify_sentinel_exit_match(
+    exit_code: ProbeExitCodeInput,
+    timed_out: bool,
+    has_sentinel_marker: bool,
+    has_fatal_crash: bool = False,
+) -> bool:
+    """Return True iff a non-crashing probe exited with code 42 and emitted the witness marker."""
+    if timed_out or has_fatal_crash:
+        return False
+    if not has_sentinel_marker:
+        return False
+    return exit_code == WITNESS_SENTINEL_EXIT_CODE
+

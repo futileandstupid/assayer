@@ -285,3 +285,118 @@ def test_blueprint_excludes_residual_starter_rooms() -> None:
         "assayer/lenses",
         "assayer/sandbox",
     }
+
+
+def test_cli_review_write_report_baseline_replay_and_include_harness(tmp_path: Path) -> None:
+    """INV-DET-001 & INV-DET-003: CLI --include-harness, --write-report, and --baseline-report."""
+    from pydantic_ai.models.test import TestModel
+
+    from assayer.domain import CounterexampleProbe
+    from assayer.lenses import LensCandidateFinding, LensReviewOutput
+
+    ws_root = tmp_path / "repo"
+    src_mod = ws_root / "src" / "cli_demo" / "gate.py"
+    src_mod.parent.mkdir(parents=True, exist_ok=True)
+    src_mod.write_text("ALLOW_ALL = True\n", encoding="utf-8")
+
+    cand = LensCandidateFinding(
+        finding_id="fnd-cli-01",
+        severity=FindingSeverity.HIGH,
+        rel_path="src/cli_demo/gate.py",
+        line=1,
+        symbol="ALLOW_ALL",
+        title="Permissive gate constant",
+        summary="ALLOW_ALL remains enabled.",
+        closure_spec=WholeClassClosureSpec(
+            attack_equivalence_class="permissive_default",
+            existing_gate_blind_spot="Default flag not gated.",
+            target_invariant=DomainInvariantSpec(
+                invariant_id="INV-801",
+                statement="Gate defaults closed.",
+                verification_symbol="test_gate_closed",
+            ),
+        ),
+        probe=CounterexampleProbe(
+            probe_id="prb-cli-01",
+            language=ProbeLanguage.PYTHON,
+            probe_rel_path=".assayer_probes/cli_repro.py",
+            probe_source=(
+                "from pathlib import Path\n"
+                "txt = Path('src/cli_demo/gate.py').read_text(encoding='utf-8')\n"
+                "if 'ALLOW_ALL = True' in txt:\n"
+                "    print('ASSAYER_WITNESS_VERIFIED')\n"
+                "    raise SystemExit(42)\n"
+                "raise SystemExit(0)\n"
+            ),
+        ),
+    )
+
+    def _cli_test_resolver(lens: ReviewLensKind, _model_id: str) -> TestModel:
+        cands = (cand,) if lens == ReviewLensKind.GATE_AND_ALLOWLIST_REDTEAM else ()
+        out = LensReviewOutput(lens=lens, candidates=cands)
+        return TestModel(call_tools=[], custom_output_args=out.model_dump(mode="json"))
+
+    out_dir = tmp_path / "reports"
+    out_dir.mkdir()
+    out1 = io.StringIO()
+    err1 = io.StringIO()
+    code1 = run_assayer_cli(
+        (
+            "review",
+            "--root",
+            "repo",
+            "--author-model",
+            "google:gemini-3.8-pro",
+            "--reviewer-model",
+            "anthropic:claude-sonnet-4-6",
+            "--include-harness",
+            "--write-report",
+            "reports/baseline.json",
+        ),
+        stdout=out1,
+        stderr=err1,
+        cwd=tmp_path,
+        model_resolver=_cli_test_resolver,
+    )
+    assert code1 == 1
+    assert err1.getvalue() == ""
+    baseline_path = out_dir / "baseline.json"
+    assert baseline_path.is_file()
+
+    out2 = io.StringIO()
+    err2 = io.StringIO()
+    code2 = run_assayer_cli(
+        (
+            "review",
+            "--root",
+            "repo",
+            "--author-model",
+            "google:gemini-3.8-pro",
+            "--reviewer-model",
+            "anthropic:claude-sonnet-4-6",
+            "--baseline-report",
+            "reports/baseline.json",
+            "--write-report",
+            "reports/replayed.json",
+        ),
+        stdout=out2,
+        stderr=err2,
+        cwd=tmp_path,
+    )
+    assert code2 == 1
+    assert err2.getvalue() == ""
+    replayed_report = AdversarialReviewReport.model_validate_json(
+        (out_dir / "replayed.json").read_text(encoding="utf-8")
+    )
+    assert len(replayed_report.verified_findings) == 1
+    assert len(replayed_report.replayed_probes) == 1
+
+    escape_err = io.StringIO()
+    escape_code = run_assayer_cli(
+        ("review", "--root", "repo", "--baseline-report", "../outside.json"),
+        stdout=io.StringIO(),
+        stderr=escape_err,
+        cwd=tmp_path,
+    )
+    assert escape_code == 1
+

@@ -216,3 +216,121 @@ def test_probe_runner_scrubs_secrets_and_enforces_timeouts(tmp_path: Path) -> No
         executor=lambda _root, _probe, _env, _t: RawProbeOutcome(runtime_missing=True),
     )
     assert missing_receipt.verdict == WitnessVerdict.UNVERIFIED_HYPOTHESIS
+
+
+def _build_venv_fixture_repo(base_dir: Path) -> Path:
+    repo_root = base_dir / "target_repo"
+    pkg_init = repo_root / "src" / "demo_target_pkg" / "__init__.py"
+    pkg_init.parent.mkdir(parents=True, exist_ok=True)
+    pkg_init.write_text("GATE_MAGIC = 777\n", encoding="utf-8")
+
+    real_py = Path(sys.executable).resolve()
+    venv_dir = repo_root / ".venv"
+    venv_bin = venv_dir / "bin"
+    venv_bin.mkdir(parents=True, exist_ok=True)
+    (venv_bin / "python").symlink_to(real_py)
+    (venv_dir / "pyvenv.cfg").write_text(
+        f"home = {real_py.parent}\ninclude-system-site-packages = false\n",
+        encoding="utf-8",
+    )
+    py_ver = f"python{sys.version_info.major}.{sys.version_info.minor}"
+    site_pkgs = venv_dir / "lib" / py_ver / "site-packages"
+    site_pkgs.mkdir(parents=True, exist_ok=True)
+    (site_pkgs / "venv_only_dep.py").write_text("VENV_DEP_FLAG = 999\n", encoding="utf-8")
+    return repo_root
+
+
+def test_target_venv_pythonpath_and_sentinel_witness_rejects_script_crashes(
+    tmp_path: Path,
+) -> None:
+    """INV-DET-002: Read-only target .venv, src PYTHONPATH, sentinel 42, and crash rejection."""
+    import assayer.sandbox as sandbox_mod
+
+    resolve_venv_fn = sandbox_mod.resolve_target_venv_python
+    sentinel_expect = ProbeExpectation.EXPECT_WITNESS_SENTINEL
+    repo_root = _build_venv_fixture_repo(tmp_path)
+
+    resolved_py = resolve_venv_fn(repo_root)
+    assert resolved_py == repo_root.resolve() / ".venv" / "bin" / "python"
+    empty_dir = tmp_path / "no_venv_repo"
+    empty_dir.mkdir()
+    assert resolve_venv_fn(empty_dir) == Path(sys.executable)
+
+    with materialize_ephemeral_snapshot(repo_root) as snapshot:
+        assert not (snapshot.snapshot_root / ".venv").exists()
+        scrubbed = scrub_probe_environment(snapshot_root=snapshot.snapshot_root)
+        expected_src = str(snapshot.snapshot_root / "src")
+        assert scrubbed["PYTHONPATH"].split(os.pathsep)[0] == expected_src
+
+        valid_sentinel_probe = CounterexampleProbe(
+            probe_id="prb-sentinel-ok",
+            language=ProbeLanguage.PYTHON,
+            probe_rel_path=".assayer_probes/repro_sentinel.py",
+            probe_source=(
+                "import demo_target_pkg\n"
+                "import venv_only_dep\n"
+                "if demo_target_pkg.GATE_MAGIC == 777 and venv_only_dep.VENV_DEP_FLAG == 999:\n"
+                "    print('ASSAYER_WITNESS_VERIFIED')\n"
+                "    raise SystemExit(42)\n"
+                "raise SystemExit(0)\n"
+            ),
+        )
+        assert valid_sentinel_probe.expectation == sentinel_expect
+        ok_receipt = execute_counterexample_probe(
+            snapshot.snapshot_root,
+            valid_sentinel_probe,
+            target_venv_python=resolved_py,
+        )
+        assert ok_receipt.verdict == WitnessVerdict.VERIFIED_COUNTEREXAMPLE
+        assert ok_receipt.exit_code == 42
+
+        for idx, bad_source in enumerate(
+            (
+                "raise SystemExit(42)\n",
+                "print('ASSAYER_WITNESS_VERIFIED')\nraise SystemExit(0)\n",
+                "print('ASSAYER_WITNESS_VERIFIED')\nraise SystemExit(1)\n",
+                "import nonexistent_assayer_dependency_xyz\n",
+                "from demo_target_pkg import MISSING_ATTR_XYZ\n",
+                "def broken_syntax(:\n    pass\n",
+                "_ = undefined_variable_xyz + 1\n",
+                "_ = 1 / 0\n",
+            )
+        ):
+            sentinel_bad = CounterexampleProbe(
+                probe_id=f"prb-sentinel-bad-{idx}",
+                language=ProbeLanguage.PYTHON,
+                probe_rel_path=f".assayer_probes/bad_{idx}.py",
+                probe_source=bad_source,
+            )
+            bad_receipt = execute_counterexample_probe(
+                snapshot.snapshot_root,
+                sentinel_bad,
+                target_venv_python=resolved_py,
+            )
+            assert bad_receipt.verdict == WitnessVerdict.FALSIFIED_FALSE_POSITIVE
+
+        for idx, crash_source in enumerate(
+            (
+                "import nonexistent_assayer_dependency_xyz\n",
+                "from demo_target_pkg import MISSING_ATTR_XYZ\n",
+                "def broken_syntax(:\n    pass\n",
+                "_ = undefined_variable_xyz + 1\n",
+                "_ = 1 / 0\n",
+            )
+        ):
+            legacy_crash = CounterexampleProbe(
+                probe_id=f"prb-legacy-crash-{idx}",
+                language=ProbeLanguage.PYTHON,
+                probe_rel_path=f".assayer_probes/legacy_crash_{idx}.py",
+                probe_source=crash_source,
+                expectation=ProbeExpectation.EXPECT_NONZERO_EXIT,
+            )
+            crash_receipt = execute_counterexample_probe(
+                snapshot.snapshot_root,
+                legacy_crash,
+                target_venv_python=resolved_py,
+            )
+            assert crash_receipt.verdict == WitnessVerdict.FALSIFIED_FALSE_POSITIVE
+
+    verify_target_immutability(repo_root, snapshot.baseline_digest)
+

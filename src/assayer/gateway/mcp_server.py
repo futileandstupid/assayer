@@ -36,6 +36,7 @@ from assayer.sandbox import (
     compute_target_tree_digest,
     execute_counterexample_probe,
     materialize_ephemeral_snapshot,
+    resolve_target_venv_python,
     verify_target_immutability,
 )
 
@@ -134,7 +135,7 @@ def _register_probe_tool(server: MCPServer[object], anchor_root: Path) -> None:
         language: IdentifierStr,
         probe_rel_path: IdentifierStr,
         probe_source: SourceCodeText,
-        expectation: IdentifierStr = "expect_exit_zero",
+        expectation: IdentifierStr = "expect_witness_sentinel",
         claim_mismatch_probe: bool = False,
     ) -> WitnessExecutionReceipt:
         try:
@@ -148,8 +149,13 @@ def _register_probe_tool(server: MCPServer[object], anchor_root: Path) -> None:
             )
         except (ValidationError, ValueError) as exc:
             raise ToolError(str(exc)) from exc
+        venv_py = resolve_target_venv_python(anchor_root)
         with materialize_ephemeral_snapshot(anchor_root) as snapshot:
-            receipt = execute_counterexample_probe(snapshot.snapshot_root, probe)
+            receipt = execute_counterexample_probe(
+                snapshot.snapshot_root,
+                probe,
+                target_venv_python=venv_py,
+            )
             baseline = snapshot.baseline_digest
         verify_target_immutability(anchor_root, baseline)
         return receipt
@@ -171,6 +177,7 @@ def _register_review_tool(server: MCPServer[object], anchor_root: Path) -> None:
         author_model: IdentifierStr = DEFAULT_AUTHOR_MODEL,
         default_reviewer_model: IdentifierStr = DEFAULT_REVIEWER_MODEL,
         require_distinct_author_family: bool = True,
+        include_harness: bool = False,
     ) -> AdversarialReviewReport:
         jailed_dir = _resolve_jailed_dir(anchor_root, subpath)
         try:
@@ -183,6 +190,7 @@ def _register_review_tool(server: MCPServer[object], anchor_root: Path) -> None:
                 jailed_dir,
                 target_label=target_label,
                 suite_config=cfg,
+                include_harness=include_harness,
             )
         except (OSError, RuntimeError, TimeoutError, ValidationError, ValueError) as exc:
             raise ToolError(str(exc)) from exc

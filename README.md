@@ -11,16 +11,19 @@
 
 ## Compartment Topology (`blueprint.json` LVS-Verified)
 
-- **`src/assayer/domain/`** — Closed Pydantic models (`CounterexampleProbe`, `WitnessExecutionReceipt`, `WholeClassClosureSpec`, `VerifiedReviewFinding`, `AdversarialReviewReport`, `ReviewerSuiteConfig`), cross-family epistemic routing (`antigravity`, `anthropic`, `google`, `openai`), and Z3-proved arithmetic/veto kernel (`clamp_probe_timeout_sec`, `compute_confidence_bps`, `resolve_review_decision_code`).
-- **`src/assayer/sandbox/`** — Ephemeral snapshot replication (`materialize_ephemeral_snapshot`), composite working-tree + `.git/index` SHA-256 attestation (`verify_target_immutability`), and secret-scrubbed polyglot probe runner (`execute_counterexample_probe`).
-- **`src/assayer/lenses/`** — Orthogonal prompt builders, schema-locked Pydantic-AI specialist builders (`build_lens_agent`), zero-credential Antigravity CLI (`antigravity:<slug>` via `agy --print`) and vault-backed (`pass://`, `keychain://`, `op://`, `env://` + user `jezz/config.toml`) runtime model resolution (`resolve_runtime_lens_model`), and parallel `asyncio.TaskGroup` orchestrator (`run_adversarial_review`).
+- **`src/assayer/domain/`** — Closed Pydantic models (`CounterexampleProbe`, `WitnessExecutionReceipt`, `WholeClassClosureSpec`, `VerifiedReviewFinding`, `AdversarialReviewReport`, `ReviewerSuiteConfig`), cross-family epistemic routing (`antigravity`, `anthropic`, `google`, `openai`), and Z3-proved arithmetic/veto/sentinel kernel (`clamp_probe_timeout_sec`, `compute_confidence_bps`, `resolve_review_decision_code`, `classify_sentinel_exit_match`).
+- **`src/assayer/sandbox/`** — Ephemeral snapshot replication excluding target `.venv` (`materialize_ephemeral_snapshot`), composite working-tree + `.git/index` SHA-256 attestation (`verify_target_immutability`), read-only target `.venv` resolution (`resolve_target_venv_python`), and secret-scrubbed polyglot sentinel (`exit 42` + `ASSAYER_WITNESS_VERIFIED`) probe runner (`execute_counterexample_probe`).
+- **`src/assayer/lenses/`** — Compartment-sharded prompt assembly (`collect_compartment_review_contexts`), deterministic Python AST Attack-Surface Ledger (`build_static_attack_surface_ledger`), zero-temperature schema-locked Pydantic-AI specialist builders (`build_lens_agent`), zero-credential Antigravity CLI (`antigravity:<slug>` via `agy --print`) and vault-backed (`pass://`, `keychain://`, `op://`, `env://` + user `jezz/config.toml`) runtime model resolution (`resolve_runtime_lens_model`), and parallel `asyncio.TaskGroup` orchestrator with zero-LLM baseline witness regression replay (`run_adversarial_review`).
 - **`src/assayer/gateway/`** — Dry-run-by-default HTTPS REST v3 GitHub PR review publisher (`publish_github_pr_review`), stream-injected CLI (`run_assayer_cli`), workspace-jailed `stdio` MCP server (`build_assayer_mcp_server`), portable Antigravity plugin installer (`install_assayer_plugin`), and governance artifact sealer (`seal_assayer_workspace`).
 
 ## CLI & MCP Usage
 
 ```bash
-# Run 4-lens witness-gated adversarial review (defaults to zero-credential antigravity:claude-sonnet-5-5-medium against google:gemini-3.8-flash)
-uv run assayer review --root . --label futileandstupid/assayer --format markdown
+# Run 4-lens witness-gated adversarial review and persist JSON report for baseline replay
+uv run assayer review --root . --label futileandstupid/assayer --write-report report.json --format markdown
+
+# Replay verified counterexample probes (0 LLM calls on unchanged compartments) after remediation
+uv run assayer review --root . --baseline-report report.json --write-report report.next.json --format markdown
 
 # Review non-Google authored code with Gemini (auto-resolves pass://, keychain://, op://, or env:// from pyproject.toml or user jezz/config.toml)
 uv run assayer review --root . --author-model antigravity:claude-sonnet-5-5-medium --reviewer-model google:gemini-3.8-flash --format markdown

@@ -1,0 +1,12 @@
+{
+  "permit_id": "PRM-ASSAYER-05-DETERMINISM-HARDENING",
+  "mandate_id": "MND-ASSAYER-05-DETERMINISM-HARDENING",
+  "head_sha": "20226ace0d8c96c9eb7eab83b2d5dbc0cf4c2303",
+  "red_attestation_digest": "sha256:6c527ea0552727551b4e6f8c0cdb85a08fa761ccc979a2a4ac97ad04b8e53473",
+  "green_test_digest": "sha256:51159ff13a10ac10c139e1f78569b9bbce7e6dc1f8afe7fdaf394d17fe8789fe",
+  "artifact_digest": "sha256:3816719d4d0cc9c527b6f3da0a06fc92d889bf9b20ddccad51d65a3845a632b8",
+  "dossier_relpath": ".jezz/dossiers/PRM-ASSAYER-05-DETERMINISM-HARDENING.json",
+  "contract_obligations_checked": 15,
+  "sealed_at_iso": "2026-12-16T03:04:40Z",
+  "receipt_seal": "sha256:843fd5c62a091ce2b1f249e9796d8b32bef232cb08be5052332113277ad27904"
+}

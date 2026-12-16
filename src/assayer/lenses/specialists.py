@@ -6,6 +6,7 @@ from typing import Annotated
 from pydantic import BaseModel, BeforeValidator, Field, validate_call
 from pydantic_ai import Agent
 from pydantic_ai.models import Model
+from pydantic_ai.settings import ModelSettings
 
 from assayer.domain import (
     CALL_CONFIG,
@@ -57,6 +58,8 @@ def _coerce_wire_probe_lang(raw_val: object) -> object:
 
 def _coerce_wire_probe_expectation(raw_val: object) -> object:
     if isinstance(raw_val, str) and not isinstance(raw_val, ProbeExpectation):
+        if raw_val == "expect_exit_nonzero":
+            return ProbeExpectation.EXPECT_NONZERO_EXIT
         for member in ProbeExpectation:
             if raw_val == member.value:
                 return member
@@ -114,6 +117,7 @@ def build_lens_agent(
         output_type=LensReviewOutput,
         name=f"assayer_{lens.value}",
         instructions=build_lens_system_prompt(lens),
+        model_settings=ModelSettings(temperature=0.0),
         retries=2,
         defer_model_check=True,
     )
