@@ -14,7 +14,7 @@ dependencies = [
     "icontract>=2.7.0",
     "mcp>=2.3.0",
     "pydantic>=2.10.0",
-    "pydantic-ai>=2.71.0",
+    "pydantic-ai>=2.82.0",
 ]
 
 [project.scripts]
@@ -22,10 +22,10 @@ assayer = "assayer.__main__:main"
 
 [dependency-groups]
 dev = [
-    "hypothesis>=6.170.43",
-    "mypy>=1.14.0",
+    "hypothesis>=6.177.1",
+    "mypy>=2.5.0",
     "pytest>=8.3.0",
-    "ruff>=0.17.7",
+    "ruff>=0.17.8",
 ]
 
 [tool.hatch.build.targets.wheel]
